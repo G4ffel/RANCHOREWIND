@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RANCHOREWIND V - Trailer & Asistentes</title>
+    <!-- Fuentes de Google para un aspecto moderno -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Barra de Navegación Principal -->
+    <nav class="main-nav glass-panel">
+        <div class="nav-brand">
+            <span class="brand-text">RANCHOREWIND</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="inicio.html">Home</a></li>
+            <li><a href="rewind.html" class="active">Rewind V</a></li>
+            <li><a href="integrantes.html">Integrantes</a></li>
+            <li><a href="Votaciones.html" class="active">Votaciones</a></li>
+        </ul>
+        <div class="nav-auth" style="display: flex; gap: 15px;">
+            <button class="nav-btn login-btn" id="loginBtn">Iniciar Sesión</button>
+            <button class="nav-btn register-btn" id="registerBtn">Registrarse</button>
+        </div>
+    </nav>
+
+    <!-- Efecto de fondo animado -->
+    <div class="background-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <main class="container">
+        <!-- Encabezado -->
+        <header class="header">
+            <h1 class="title">RANCHOREWIND <span>V</span></h1>
+            <p class="subtitle">El evento más esperado de la temporada. Disfruta del trailer exclusivo y conoce la lista
+                oficial de asistentes.</p>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Sección de Video / Trailer -->
+            <section class="video-section">
+                <div class="video-container glass-panel">
+                    <div class="video-wrapper">
+                        <!-- Video de prueba. Se puede reemplazar src con el video real -->
+                        <video controls
+                            poster="https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&q=80">
+                            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                            Tu navegador no soporta el elemento de video.
+                        </video>
+                        <div class="play-overlay">
+                            <button class="play-btn" id="playBtn" aria-label="Reproducir Trailer">
+                                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h2>Trailer Oficial</h2>
+                        <p>Descubre lo que hemos preparado para esta quinta edición. Sorpresas, invitados especiales y
+                            mucho más.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Asistentes -->
+            <section class="attendees-section">
+                <div class="attendees-container glass-panel">
+                    <div class="attendees-header">
+                        <h2 class="section-title">Asistentes Confirmados</h2>
+                        <span class="attendee-count" id="attendeeCount">Cargando...</span>
+                    </div>
+                    <div class="attendees-list" id="attendeesList">
+                        <!-- Los invitados se cargarán dinámicamente desde la base de datos (simulada en script.js) -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Ediciones Anteriores Integrada -->
+            <section class="previous-editions-section" style="grid-column: 1 / -1; margin-top: 20px; width: 100%;">
+                <div class="section-header">
+                    <h2>Ediciones Anteriores</h2>
+                    <p>Revive la magia de los años pasados. El legado de Rancho Rewind.</p>
+                </div>
+                <div class="editions-grid">
+                    <div class="edition-card glass-panel">
+                        <div class="edition-cover"
+                            style="background-image: url('https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+                            <div class="edition-number">IV</div>
+                            <div class="play-overlay">
+                                <button class="play-btn-small" aria-label="Reproducir Rewind IV">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <h3>Rewind IV (2025)</h3>
+                    </div>
+                    <div class="edition-card glass-panel">
+                        <div class="edition-cover"
+                            style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+                            <div class="edition-number">III</div>
+                            <div class="play-overlay">
+                                <button class="play-btn-small" aria-label="Reproducir Rewind III">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <h3>Rewind III (2024)</h3>
+                    </div>
+                    <div class="edition-card glass-panel">
+                        <div class="edition-cover"
+                            style="background-image: url('https://images.unsplash.com/photo-1470229722913-7c090be5f524?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+                            <div class="edition-number">II</div>
+                            <div class="play-overlay">
+                                <button class="play-btn-small" aria-label="Reproducir Rewind II">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <h3>Rewind II (2023)</h3>
+                    </div>
+                    <div class="edition-card glass-panel">
+                        <div class="edition-cover"
+                            style="background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+                            <div class="edition-number">I</div>
+                            <div class="play-overlay">
+                                <button class="play-btn-small" aria-label="Reproducir Rewind I">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <h3>Rewind I (2022)</h3>
+                    </div>
+                </div>
+            </section>
+        </div> <!-- Fin de content-wrapper -->
+    </main>
+
+    <!-- Modal de Registro / Login -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-content glass-panel">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2 class="modal-title" id="modalTitle">Registro</h2>
+            <form class="auth-form" id="authForm">
+                <div class="form-group register-only">
+                    <label for="firstName">Nombre</label>
+                    <input type="text" id="firstName" name="firstName" required placeholder="Tu nombre">
+                </div>
+                <div class="form-group register-only">
+                    <label for="lastName">Apellido</label>
+                    <input type="text" id="lastName" name="lastName" required placeholder="Tu apellido">
+                </div>
+                <div class="form-group">
+                    <label for="nickname">Nickname</label>
+                    <input type="text" id="nickname" name="nickname" required placeholder="Tu apodo">
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required placeholder="Tu contraseña">
+                </div>
+                <div class="form-group register-only">
+                    <label for="confirmPassword">Confirmar Contraseña</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required
+                        placeholder="Confirma tu contraseña">
+                </div>
+                <div class="form-group register-only">
+                    <label for="photo">Foto de Perfil (Opcional)</label>
+                    <input type="file" id="photo" name="photo" accept="image/*" class="file-input">
+                </div>
+                <button type="submit" class="submit-btn">Completar Registro</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

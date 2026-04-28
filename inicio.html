@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RANCHOREWIND V - Inicio</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-inicio">
+    <!-- Efecto de fondo animado -->
+    <div class="background-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Barra de Navegación Principal -->
+    <nav class="main-nav glass-panel">
+        <div class="nav-brand">
+            <span class="brand-text">RANCHOREWIND</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="inicio.html" class="active">Home</a></li>
+            <li><a href="rewind.html">Rewind V</a></li>
+            <li><a href="integrantes.html">Integrantes</a></li>
+            <li><a href="Votaciones.html" class="active">Votaciones</a></li>
+        </ul>
+        <div class="nav-user">
+            <img src="https://ui-avatars.com/api/?name=Usuario+Demo&background=6a8caf&color=fff" alt="Usuario"
+                class="user-avatar">
+            <div class="user-info-nav">
+                <span class="user-name">Usuario Demo</span>
+            </div>
+            <button class="logout-btn" aria-label="Cerrar sesión">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Sección Hero estilo Banner Morado -->
+        <header class="voting-main-header" style="margin-top: 100px;">
+            <div class="voting-header-inner" style="justify-content: center; text-align: center;">
+                <div class="voting-header-content" style="max-width: 800px; display: flex; flex-direction: column; align-items: center; z-index: 2; position: relative;">
+                    <span class="hero-badge" style="margin-bottom: 20px;">Próximamente</span>
+                    <h1 class="hero-title" style="margin-bottom: 10px; font-size: 5rem;">RANCHO <span style="color: var(--accent-1);">REWIND</span></h1>
+                    <p class="hero-subtitle" style="margin-bottom: 40px; color: #ffd700; font-family: 'Outfit', sans-serif; font-size: 1.5rem; letter-spacing: 2px; text-transform: uppercase;">preparando un video mas increible do mundo</p>
+
+                    <div class="countdown-container glass-panel" id="countdown" style="justify-content: center;">
+                        <div class="countdown-item">
+                            <span class="count" id="days">00</span>
+                            <span class="label">Días</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="count" id="hours">00</span>
+                            <span class="label">Horas</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="count" id="minutes">00</span>
+                            <span class="label">Minutos</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="count" id="seconds">00</span>
+                            <span class="label">Segundos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sección de Tráiler (Reutilizando diseño del home) -->
+        <section class="featured-section">
+            <div class="section-header">
+                <h2>Tráiler Oficial</h2>
+                <p>Uma prévia do que nos aguarda nesta edição</p>
+            </div>
+
+            <div class="video-container glass-panel">
+                <div class="video-wrapper">
+                    <!-- Video placeholder -->
+                    <video controls
+                        poster="https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&q=80">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Tu navegador no soporta el video.
+                    </video>
+                    <div class="play-overlay">
+                        <button class="play-btn" id="playBtn" aria-label="Reproducir Trailer">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accesos Rápidos a Secciones -->
+            <section class="news-section">
+                <div class="section-header">
+                    <h2>Explora el Evento</h2>
+                    <p>Navega rápidamente a las secciones más importantes de Rancho Rewind V.</p>
+                </div>
+
+                <div class="news-grid">
+                    <!-- Tarjeta Rewind V -->
+                    <div class="news-card glass-panel">
+                        <div class="news-image"
+                            style="background-image: url('https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        </div>
+                        <div class="news-content">
+                            <span class="news-date">El Evento Principal</span>
+                            <h3>Rewind V</h3>
+                            <p>Visualiza el tráiler completo, conoce a todos los asistentes confirmados y prepárate para
+                                el evento del año.</p>
+                            <a href="rewind.html" class="read-more">Ir a Rewind V &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Integrantes -->
+                    <div class="news-card glass-panel">
+                        <div class="news-image"
+                            style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        </div>
+                        <div class="news-content">
+                            <span class="news-date">Las Leyendas</span>
+                            <h3>Los Integrantes</h3>
+                            <p>Descubre quiénes forman parte del núcleo de Rancho Rewind. Explora sus perfiles
+                                interactivos y revive sus mejores clips.</p>
+                            <a href="integrantes.html" class="read-more">Ver Integrantes &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Votaciones -->
+                    <div class="news-card glass-panel">
+                        <div class="news-image"
+                            style="background-image: url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        </div>
+                        <div class="news-content">
+                            <span class="news-date">Tu Voz Cuenta</span>
+                            <h3>Votaciones Oficiales</h3>
+                            <p>Próximamente podrás emitir tus votos para las distintas categorías de la comunidad. Ayuda
+                                a elegir a los ganadores de este año.</p>
+                            <a href="votaciones.html" class="read-more">Ir a Votaciones &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 RANCHOREWIND V. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
