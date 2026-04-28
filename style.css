@@ -1073,7 +1073,16 @@ body {
     padding: 5px 15px;
     border-radius: 8px;
     border: 1px solid rgba(255,255,255,0.1);
-    z-index: 2;
+    z-index: 20;
+}
+
+.edition-cover .play-overlay {
+    opacity: 0;
+    background: rgba(0,0,0,0.6);
+}
+
+.edition-cover:hover .play-overlay {
+    opacity: 1;
 }
 
 .play-btn-small {

@@ -22,7 +22,7 @@
             <li><a href="inicio.html">Home</a></li>
             <li><a href="rewind.html" class="active">Rewind V</a></li>
             <li><a href="integrantes.html">Integrantes</a></li>
-            <li><a href="Votaciones.html" class="active">Votaciones</a></li>
+            <li><a href="Votaciones.html">Votaciones</a></li>
         </ul>
         <div class="nav-auth" style="display: flex; gap: 15px;">
             <button class="nav-btn login-btn" id="loginBtn">Iniciar Sesión</button>
@@ -106,7 +106,7 @@
                                 </button>
                             </div>
                         </div>
-                        <h3>Rewind IV (2025)</h3>
+                        <h3>Rewind IV (2023 - 2024)</h3>
                     </div>
                     <div class="edition-card glass-panel">
                         <div class="edition-cover"
@@ -121,7 +121,7 @@
                                 </button>
                             </div>
                         </div>
-                        <h3>Rewind III (2024)</h3>
+                        <h3>Rewind III (2022)</h3>
                     </div>
                     <div class="edition-card glass-panel">
                         <div class="edition-cover"
@@ -136,7 +136,7 @@
                                 </button>
                             </div>
                         </div>
-                        <h3>Rewind II (2023)</h3>
+                        <h3>Rewind II (2021)</h3>
                     </div>
                     <div class="edition-card glass-panel">
                         <div class="edition-cover"
@@ -151,12 +151,27 @@
                                 </button>
                             </div>
                         </div>
-                        <h3>Rewind I (2022)</h3>
+                        <h3>Rewind I (2020)</h3>
                     </div>
                 </div>
             </section>
         </div> <!-- Fin de content-wrapper -->
     </main>
+
+    <!-- Modal Video Ediciones -->
+    <div class="modal-overlay" id="editionVideoModal">
+        <div class="modal-content glass-panel" style="max-width: 800px; padding: 20px;">
+            <button class="close-modal" id="closeEditionVideoModal"
+                style="top: 10px; right: 10px; z-index: 10;">&times;</button>
+            <h2 class="modal-title" id="editionModalTitle" style="margin-bottom: 20px;">Rewind</h2>
+            <div class="video-container" style="border-radius: 10px; overflow: hidden; position: relative;">
+                <video id="editionVideoPlayer" controls style="width: 100%; border-radius: 10px;">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+            </div>
+        </div>
+    </div>
 
     <!-- Modal de Registro / Login -->
     <div class="modal-overlay" id="authModal">
