@@ -25,7 +25,7 @@
             <li><a href="Votaciones.html">Votaciones</a></li>
         </ul>
         <div class="nav-user">
-            <img src="https://ui-avatars.com/api/?name=Usuario+Demo&background=6a8caf&color=fff" alt="Usuario"
+            <img src="https://ui-avatars.com/api/?name=Usuario+Demo&background=a855f7&color=fff" alt="Usuario"
                 class="user-avatar">
             <div class="user-info-nav">
                 <span class="user-name">Usuario Demo</span>
@@ -69,6 +69,35 @@
             </div>
         </div>
     </header>
+
+    <!-- Barra de Búsqueda y Filtros Estilo LoL -->
+    <div class="search-filter-container">
+        <div class="search-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="memberSearch" placeholder="BUSCAR UN INTEGRANTE...">
+        </div>
+        <div class="filter-box">
+            <span class="filter-label">ORDENAR POR :</span>
+            <select id="memberSort" class="sort-select">
+                <option value="name">A-Z</option>
+                <option value="role">ROL</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Divisor Decorativo Estilo LoL -->
+    <div class="lol-divider-section">
+        <div class="lol-divider-line"></div>
+        <div class="lol-divider-center">
+            <div class="lol-icon-diamond"></div>
+            <h2 class="lol-section-title">INTEGRANTES</h2>
+            <div class="lol-icon-diamond"></div>
+        </div>
+        <div class="lol-divider-line"></div>
+    </div>
 
     <main class="container">
         <!-- Cuadrícula de Integrantes -->

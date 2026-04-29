@@ -65,10 +65,10 @@ document.addEventListener('DOMContentLoaded', () => {
             let badgeHtml = '';
 
             if (person.type === 'vip') {
-                avatarColor = '6a8caf'; // Azul acero
+                avatarColor = 'a855f7'; // Púrpura vibrante
                 badgeHtml = '<span class="badge vip">VIP</span>';
             } else if (person.type === 'staff') {
-                avatarColor = '213c58'; // Azul acero oscuro
+                avatarColor = '581c87'; // Púrpura oscuro
                 badgeHtml = '<span class="badge staff">Staff</span>';
             } else {
                 badgeHtml = '<span class="badge guest">Regular</span>';
@@ -307,41 +307,69 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     if (integrantesGrid) {
-        integrantesData.forEach(person => {
-            const card = document.createElement('div');
-            card.className = 'integrante-banner';
-            card.style.backgroundImage = `url('${person.image}')`;
-            card.innerHTML = `
-                <div class="integrante-banner-content">
-                    <div class="integrante-banner-info">
-                        <h3>${person.name}</h3>
-                        <p>${person.role}</p>
-                    </div>
-                    <div class="integrante-banner-action">
-                        Ver Más
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
-                    </div>
-                </div>
-            `;
-            
-            // Evento para abrir modal
-            card.addEventListener('click', () => {
-                document.getElementById('modalIntegranteLeftBg').style.backgroundImage = `url('${person.image}')`;
-                document.getElementById('modalIntegranteName').textContent = person.name;
-                document.getElementById('modalIntegranteRole').textContent = person.role;
-                document.getElementById('modalIntegranteDesc').textContent = person.desc;
-                
-                const vidObj = document.getElementById('modalIntegranteVideo');
-                vidObj.src = person.video;
-                
-                integranteModal.classList.add('active');
-            });
+        let currentIntegrantes = [...integrantesData];
 
-            integrantesGrid.appendChild(card);
-        });
+        const renderIntegrantes = (data) => {
+            integrantesGrid.innerHTML = '';
+            data.forEach(person => {
+                const card = document.createElement('div');
+                card.className = 'integrante-banner';
+                card.style.backgroundImage = `url('${person.image}')`;
+                card.innerHTML = `
+                    <div class="integrante-banner-content">
+                        <div class="integrante-banner-info">
+                            <h3>${person.name}</h3>
+                            <p>${person.role}</p>
+                        </div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => {
+                    document.getElementById('modalIntegranteLeftBg').style.backgroundImage = `url('${person.image}')`;
+                    document.getElementById('modalIntegranteName').textContent = person.name;
+                    document.getElementById('modalIntegranteRole').textContent = person.role;
+                    document.getElementById('modalIntegranteDesc').textContent = person.desc;
+                    
+                    const vidObj = document.getElementById('modalIntegranteVideo');
+                    if (vidObj) vidObj.src = person.video;
+                    
+                    integranteModal.classList.add('active');
+                });
+
+                integrantesGrid.appendChild(card);
+            });
+        };
+
+        // Render inicial
+        renderIntegrantes(currentIntegrantes);
+
+        // Búsqueda
+        const searchInput = document.getElementById('memberSearch');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                const filtered = integrantesData.filter(p => 
+                    p.name.toLowerCase().includes(term) || 
+                    p.role.toLowerCase().includes(term)
+                );
+                renderIntegrantes(filtered);
+            });
+        }
+
+        // Ordenar
+        const sortSelect = document.getElementById('memberSort');
+        if (sortSelect) {
+            sortSelect.addEventListener('change', (e) => {
+                const val = e.target.value;
+                let sorted = [...integrantesData];
+                if (val === 'name') {
+                    sorted.sort((a, b) => a.name.localeCompare(b.name));
+                } else if (val === 'role') {
+                    sorted.sort((a, b) => a.role.localeCompare(b.role));
+                }
+                renderIntegrantes(sorted);
+            });
+        }
     }
 
     if (closeIntegranteModalBtn && integranteModal) {
