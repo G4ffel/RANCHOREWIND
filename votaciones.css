@@ -1,0 +1,211 @@
+/* ====================================================
+   ESTILOS ESPECÍFICOS PARA LA PÁGINA VOTACIONES.HTML
+==================================================== */
+
+.page-votaciones .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 20px;
+}
+
+
+
+.voting-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 60px;
+    margin-bottom: 50px;
+}
+
+.category-item {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    background: rgba(10, 15, 25, 0.4);
+    transition: all 0.3s ease;
+}
+
+.category-item.active {
+    border-color: #a855f7;
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+}
+
+.category-header-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 50px 40px;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    min-height: 250px;
+    transition: all 0.3s ease;
+}
+
+.category-header-bar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 50%, rgba(0, 0, 0, 0.2) 100%);
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.category-bar-info {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    max-width: 50%;
+}
+
+.category-subtitle {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.category-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin: 0;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.expand-btn {
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    padding: 15px 40px;
+    border-radius: 40px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-item.active .expand-btn {
+    background: #a855f7;
+    color: #000;
+    border-color: #a855f7;
+}
+
+.category-content {
+    display: none;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.category-item.active .category-content {
+    display: block;
+    animation: fadeInDown 0.4s ease forwards;
+}
+
+.voting-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.voting-divider span {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    color: #fff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.voting-divider .divider-line {
+    flex-grow: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.nominees-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.nominee-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nominee-poster {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 10px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border: 2px solid transparent;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.nominee-overlay {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%;
+    padding: 40px 15px 15px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+}
+
+.nominee-overlay h3 {
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    text-align: center;
+    margin: 0;
+}
+
+.nominee-card.selected .nominee-poster,
+.nominee-card:hover .nominee-poster {
+    border-color: #ffd700;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+    transform: translateY(-5px);
+}
+
+.vote-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 12px;
+    border-radius: 5px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nominee-card.selected .vote-btn,
+.nominee-card:hover .vote-btn {
+    background: #ffd700;
+    color: #000;
+    border-color: #ffd700;
+}

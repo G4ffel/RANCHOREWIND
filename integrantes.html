@@ -10,6 +10,7 @@
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;500;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="integrantes.css">
 </head>
 
 <body class="page-integrantes">
@@ -117,17 +118,25 @@
                 </svg>
             </button>
             <div class="integrante-modal-layout">
-                <div class="integrante-modal-left" id="modalIntegranteLeftBg" style="background-image: url('');">
-                    <div class="modal-left-overlay"></div>
-                </div>
-                <div class="integrante-modal-right">
-                    <div class="modal-info-header">
-                        <h2 class="modal-integrante-name" id="modalIntegranteName">Nombre</h2>
-                        <span class="modal-integrante-role-badge" id="modalIntegranteRole">Rol</span>
-                    </div>
+                <div class="integrante-modal-bg" id="modalIntegranteBg"></div>
+                <div class="integrante-modal-left">
+                    <span class="modal-integrante-role" id="modalIntegranteRole">Rol</span>
+                    <h2 class="modal-integrante-name" id="modalIntegranteName">Nombre</h2>
                     <div class="modal-integrante-desc" id="modalIntegranteDesc">
                         Descripción detallada...
                     </div>
+                    <div class="modal-info-boxes">
+                        <div class="modal-info-box">
+                            <span class="info-box-label">ROL</span>
+                            <span class="info-box-value" id="modalInfoRole">Integrante</span>
+                        </div>
+                        <div class="modal-info-box">
+                            <span class="info-box-label">LEGADO</span>
+                            <span class="info-box-value">Leyenda</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="integrante-modal-right">
 
                     <div class="video-section-modal">
                         <h3 class="clip-title">
@@ -156,6 +165,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="integrantes.js"></script>
 </body>
 
 </html>
