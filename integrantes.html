@@ -9,8 +9,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;500;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="integrantes.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/integrantes.css">
 </head>
 
 <body class="page-integrantes">
@@ -53,20 +53,16 @@
     <header class="voting-main-header" style="margin-top: 100px;">
         <div class="voting-header-inner">
             <div class="voting-header-content">
-                <h1 class="voting-main-title">Los<br>Integrantes</h1>
-                <h3 class="voting-main-subtitle">LAS FOKINS LEYENDAS</h3>
-                <p class="voting-main-desc">
-                    El alma del Rancho Rewind. Ellos son los creadores y protagonistas que con sus ocurrencias, jugadas
-                    y momentos hicieron posible esta edición.
-                </p>
+                <h1 class="voting-main-title"><br>Integrantes</h1>
+                <h3 class="voting-main-subtitle">LAS FOKINS RATAS</h3>
                 <p class="voting-main-desc">
                     Haz clic en cualquiera de sus perfiles para explorar su trayectoria y descubrir su clip más
                     memorable.
                 </p>
             </div>
             <div class="voting-header-image">
-                <img src="https://cdn3d.iconscout.com/3d/premium/thumb/gamer-avatar-8239384-6563334.png"
-                    alt="Avatar Integrante" style="border: none; animation: floatTrophy 6s ease-in-out infinite;">
+                <img src="./img/logo.png" alt="Avatar Integrante"
+                    style="border: none; animation: floatTrophy 6s ease-in-out infinite;">
             </div>
         </div>
     </header>
@@ -74,7 +70,8 @@
     <!-- Barra de Búsqueda y Filtros Estilo LoL -->
     <div class="search-filter-container">
         <div class="search-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="search-icon">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
@@ -117,34 +114,40 @@
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                 </svg>
             </button>
-            <div class="integrante-modal-layout">
+            <div class="integrante-modal-top">
                 <div class="integrante-modal-bg" id="modalIntegranteBg"></div>
-                <div class="integrante-modal-left">
-                    <span class="modal-integrante-role" id="modalIntegranteRole">Rol</span>
-                    <h2 class="modal-integrante-name" id="modalIntegranteName">Nombre</h2>
-                    <div class="modal-integrante-desc" id="modalIntegranteDesc">
-                        Descripción detallada...
-                    </div>
-                    <div class="modal-info-boxes">
-                        <div class="modal-info-box">
-                            <span class="info-box-label">ROL</span>
-                            <span class="info-box-value" id="modalInfoRole">Integrante</span>
+                <div class="integrante-modal-layout">
+                    <div class="integrante-modal-info-full">
+                        <span class="modal-integrante-role" id="modalIntegranteRole">Rol</span>
+                        <h2 class="modal-integrante-name" id="modalIntegranteName">Nombre</h2>
+                        <div class="modal-integrante-desc" id="modalIntegranteDesc">
+                            Descripción detallada...
                         </div>
-                        <div class="modal-info-box">
-                            <span class="info-box-label">LEGADO</span>
-                            <span class="info-box-value">Leyenda</span>
+                        <div class="modal-info-boxes">
+                            <div class="modal-info-box">
+                                <span class="info-box-label">ROL</span>
+                                <span class="info-box-value" id="modalInfoRole">Integrante</span>
+                            </div>
+                            <div class="modal-info-box">
+                                <span class="info-box-label">INTEGRACIÓN</span>
+                                <span class="info-box-value" id="modalInfoIntegration">Leyenda</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="integrante-modal-right">
+            </div>
 
-                    <div class="video-section-modal">
-                        <h3 class="clip-title">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                            </svg>
-                        </h3>
+            <!-- Sección de Video y Participaciones (Sin fondo de imagen) -->
+            <div class="integrante-modal-bottom">
+                <div class="modal-bottom-split">
+                    <div class="modal-participations-column">
+                        <h3 class="clip-title">PARTICIPACIONES</h3>
+                        <div class="participation-list-vertical" id="modalParticipations">
+                            <!-- Se llena dinámicamente -->
+                        </div>
+                    </div>
+                    <div class="modal-video-column">
+                        <h3 class="clip-title">MOMENTO DESTACADO</h3>
                         <div class="video-container glass-panel modal-video-panel">
                             <div class="video-wrapper">
                                 <video id="modalIntegranteVideo" controls
@@ -164,8 +167,8 @@
         <p>&copy; 2026 RANCHOREWIND V. Todos los derechos reservados.</p>
     </footer>
 
-    <script src="script.js"></script>
-    <script src="integrantes.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/integrantes.js"></script>
 </body>
 
 </html>

@@ -3,15 +3,18 @@
 ==================================================== */
 
 .previous-editions-section {
-    max-width: 1200px;
+    width: 100%;
     margin: 0 auto 100px;
-    padding: 0 20px;
+}
+
+.previous-editions-section .section-header {
+    margin-bottom: 25px;
 }
 
 .editions-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 35px;
 }
 
 .edition-card {
@@ -50,7 +53,7 @@
     padding: 5px 15px;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    z-index: 20;
+    z-index: 30;
 }
 
 .edition-cover .play-overlay {
@@ -62,6 +65,7 @@
     justify-content: center;
     align-items: center;
     transition: opacity 0.3s ease;
+    z-index: 10;
 }
 
 .edition-cover:hover .play-overlay {

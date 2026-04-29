@@ -5,9 +5,14 @@
 .integrantes-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 100px 30px;
-    margin-top: 20px;
+    gap: 80px 30px;
+    margin-top: 0;
     width: 100%;
+}
+
+.page-integrantes .container {
+    padding-top: 20px;
+    gap: 20px;
 }
 
 .integrante-banner {
@@ -186,7 +191,7 @@
 /* --- LoL Divider Styles --- */
 .lol-divider-section {
     width: 100%;
-    margin: 60px 0 20px;
+    margin: 40px 0 30px;
     display: flex;
     align-items: center;
     gap: 30px;
@@ -234,8 +239,24 @@
     background: #010a13 !important;
     border: 1px solid #c89b3c !important;
     box-shadow: 0 0 100px rgba(0,0,0,0.8) !important;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: #c89b3c #010a13;
+}
+
+.integrante-modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.integrante-modal-content::-webkit-scrollbar-track {
+    background: #010a13;
+}
+
+.integrante-modal-content::-webkit-scrollbar-thumb {
+    background: #c89b3c;
+    border-radius: 10px;
 }
 
 .integrante-modal-content .close-modal {
@@ -252,21 +273,21 @@
     color: #fff;
 }
 
-.integrante-modal-layout {
-    display: flex;
-    width: 100%;
-    height: 100%;
+.integrante-modal-top {
     position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding-bottom: 40px; /* Space before the transition to black */
 }
 
 .integrante-modal-bg {
     position: absolute;
     top: 0;
-    right: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     background-size: cover;
-    background-position: center 20%;
+    background-position: center center;
     z-index: 1;
 }
 
@@ -277,33 +298,62 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to right, #010a13 0%, #010a13 30%, transparent 100%),
-                linear-gradient(to top, #010a13 0%, transparent 50%);
+    background: linear-gradient(to right, rgba(1, 10, 19, 0.8) 0%, rgba(1, 10, 19, 0.2) 50%, transparent 100%),
+                linear-gradient(to top, #010a13 0%, transparent 30%);
 }
 
-.integrante-modal-left {
+.integrante-modal-layout {
+    display: flex;
+    width: 100%;
+    height: auto;
+    position: relative;
+}
+
+.integrante-modal-info-full {
     position: relative;
     z-index: 5;
-    width: 50%;
-    height: 100%;
+    width: 100%;
+    padding: 80px 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.integrante-modal-bottom {
+    position: relative;
+    z-index: 5;
+    width: 100%;
     padding: 80px 60px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    pointer-events: none;
+    background: #010a13; /* Pure dark background for bottom */
+    border-top: 1px solid #c89b3c44;
 }
 
-.integrante-modal-right {
-    position: relative;
-    z-index: 5;
-    width: 50%;
-    height: 100%;
-    pointer-events: all;
+.modal-bottom-split {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+.modal-participations-column {
+    width: 30%;
+}
+
+.modal-video-column {
+    width: 70%;
+}
+
+.participation-list-vertical {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding-right: 60px;
+    gap: 15px;
 }
+
+.participation-list-vertical .participation-tag {
+    width: 100%;
+    text-align: left;
+}
+
+/* Badges removed */
 
 .modal-integrante-name {
     font-family: 'Montserrat', sans-serif;
@@ -378,12 +428,51 @@
 }
 
 .clip-title {
-    text-align: center;
+    text-align: left;
     color: #c89b3c;
     font-size: 1.2rem;
     font-family: 'Montserrat', sans-serif;
     letter-spacing: 3px;
     text-transform: uppercase;
     font-weight: 700;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.clip-title::after {
+    content: '';
+    height: 1px;
+    flex-grow: 1;
+    background: linear-gradient(to right, #c89b3c44, transparent);
+}
+
+/* --- Participations Styles --- */
+.modal-participations {
+    margin-bottom: 50px;
+}
+
+.participation-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.participation-tag {
+    background: rgba(200, 155, 60, 0.1);
+    border: 1px solid #c89b3c44;
+    color: #f0e6d2;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.participation-tag span {
+    color: #c89b3c;
+    margin-right: 5px;
 }
