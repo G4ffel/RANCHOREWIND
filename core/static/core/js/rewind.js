@@ -21,8 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 
                 if (editionVideoIframe && videoId) {
-                    // Truco de compatibilidad: usamos un origin falso y mute=1 para intentar saltar el bloqueo de file://
-                    editionVideoIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&rel=0&enablejsapi=1&origin=http://localhost:8080&widgetid=1&start=${startSeconds}`;
+                    const currentOrigin = window.location.origin;
+                    editionVideoIframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&rel=0&start=${startSeconds}&origin=${currentOrigin}`;
                 }
 
                 editionVideoModal.classList.add('active');

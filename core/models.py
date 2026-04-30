@@ -1,3 +1,77 @@
 from django.db import models
+from django.contrib.auth.models import User
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 
-# Create your models here.
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    photo = models.ImageField(upload_to='profile_pics/', blank=True, null=True, verbose_name="Foto de Perfil")
+
+    def __str__(self):
+        return f"Perfil de {self.user.username}"
+
+    class Meta:
+        verbose_name = "Perfil"
+        verbose_name_plural = "Perfiles"
+
+@receiver(post_save, sender=User)
+def create_user_profile(sender, instance, created, **kwargs):
+    if created:
+        Profile.objects.create(user=instance)
+
+@receiver(post_save, sender=User)
+def save_user_profile(sender, instance, **kwargs):
+    if not hasattr(instance, 'profile'):
+        Profile.objects.create(user=instance)
+    instance.profile.save()
+
+class Attendee(models.Model):
+    name = models.CharField(max_length=100, verbose_name="Nombre")
+    nickname = models.CharField(max_length=100, verbose_name="Apodo")
+    photo_url = models.URLField(max_length=500, blank=True, null=True, verbose_name="URL de Foto")
+    is_confirmed = models.BooleanField(default=True, verbose_name="Confirmado")
+
+    def __str__(self):
+        return f"{self.name} ({self.nickname})"
+
+    class Meta:
+        verbose_name = "Asistente"
+        verbose_name_plural = "Asistentes"
+
+class Category(models.Model):
+    title = models.CharField(max_length=200, verbose_name="Título")
+    description = models.TextField(blank=True, verbose_name="Descripción")
+    background_url = models.URLField(max_length=500, blank=True, null=True, verbose_name="URL Fondo")
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name = "Categoría"
+        verbose_name_plural = "Categorías"
+
+class Nominee(models.Model):
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='nominees', verbose_name="Categoría")
+    name = models.CharField(max_length=200, verbose_name="Nombre/Opción")
+    image_url = models.URLField(max_length=500, blank=True, null=True, verbose_name="URL Imagen")
+    
+    def __str__(self):
+        return f"{self.name} - {self.category.title}"
+
+    class Meta:
+        verbose_name = "Nominado"
+        verbose_name_plural = "Nominados"
+
+class Vote(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, verbose_name="Usuario")
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, verbose_name="Categoría")
+    nominee = models.ForeignKey(Nominee, on_delete=models.CASCADE, verbose_name="Nominado")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('user', 'category') # One vote per user per category
+        verbose_name = "Voto"
+        verbose_name_plural = "Votos"
+
+    def __str__(self):
+        return f"{self.user.username} votó por {self.nominee.name}"

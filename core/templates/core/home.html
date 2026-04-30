@@ -42,6 +42,15 @@
     <main class="container">
         <!-- Encabezado -->
         <header class="header">
+            {% if messages %}
+            <div class="messages-container" style="margin-bottom: 20px;">
+                {% for message in messages %}
+                <div class="message {{ message.tags }}" style="padding: 10px; border-radius: 5px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); margin-bottom: 10px; color: white; text-align: center;">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
             <h1 class="title">RANCHOREWIND <span>V</span></h1>
             <p class="subtitle">El evento más esperado de la temporada. Disfruta del trailer exclusivo y conoce la lista
                 oficial de asistentes.</p>
@@ -51,20 +60,17 @@
             <!-- Sección de Video / Trailer -->
             <section class="video-section">
                 <div class="video-container glass-panel">
-                    <div class="video-wrapper">
-                        <!-- Video de prueba. Se puede reemplazar src con el video real -->
-                        <video controls
-                            poster="https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&q=80">
-                            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-                            Tu navegador no soporta el elemento de video.
-                        </video>
-                        <div class="play-overlay">
-                            <button class="play-btn" id="playBtn" aria-label="Reproducir Trailer">
-                                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    <div class="video-wrapper" style="background: #000; display: flex; align-items: center; justify-content: center; min-height: 300px;">
+                        <div class="coming-soon-badge">PRÓXIMAMENTE</div>
+                        <div class="play-overlay" style="background: rgba(0,0,0,0.6);">
+                            <div style="color: var(--text-muted); font-size: 0.9rem; text-align: center;">
+                                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 15px; opacity: 0.5;">
+                                    <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
                                 </svg>
-                            </button>
+                                <p>El trailer se desbloqueará pronto</p>
+                            </div>
                         </div>
                     </div>
                     <div class="video-info">
@@ -80,10 +86,34 @@
                 <div class="attendees-container glass-panel">
                     <div class="attendees-header">
                         <h2 class="section-title">Asistentes Confirmados</h2>
-                        <span class="attendee-count" id="attendeeCount">Cargando...</span>
+                        <span class="attendee-count" id="attendeeCount">{{ users.count }} Confirmados</span>
                     </div>
                     <div class="attendees-list" id="attendeesList">
-                        <!-- Los invitados se cargarán dinámicamente desde la base de datos (simulada en script.js) -->
+                        {% for user in users %}
+                        <div class="attendee-card" 
+                             data-username="{{ user.username }}" 
+                             data-fullname="{{ user.get_full_name }}" 
+                             data-role="{% if user.is_staff %}Staff{% else %}Miembro{% endif %}"
+                             data-joined="{{ user.date_joined|date:'F Y' }}"
+                             {% if user.profile.photo %}data-photo="{{ user.profile.photo.url }}"{% else %}data-photo="https://ui-avatars.com/api/?name={{ user.first_name }}+{{ user.last_name }}&background=a855f7&color=fff"{% endif %}>
+                            {% if user.profile.photo %}
+                            <img src="{{ user.profile.photo.url }}" alt="{{ user.username }}" class="avatar">
+                            {% else %}
+                            <img src="https://ui-avatars.com/api/?name={{ user.first_name }}+{{ user.last_name }}&background=a855f7&color=fff" alt="{{ user.username }}" class="avatar">
+                            {% endif %}
+                            <div class="attendee-info">
+                                <h3>{{ user.username }}</h3>
+                                <p>{{ user.first_name }} {{ user.last_name }}</p>
+                            </div>
+                            {% if user.is_staff %}
+                            <span class="badge staff">Staff</span>
+                            {% else %}
+                            <span class="badge vip">Miembro</span>
+                            {% endif %}
+                        </div>
+                        {% empty %}
+                        <p style="text-align: center; color: var(--text-muted);">Aún no hay asistentes registrados.</p>
+                        {% endfor %}
                     </div>
                 </div>
             </section>
@@ -95,9 +125,8 @@
                     <p>Revive la magia de los años pasados. El legado de Rancho Rewind.</p>
                 </div>
                 <div class="editions-grid">
-                    <div class="edition-card glass-panel">
-                        <div class="edition-cover"
-                            style="background-image: url('https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+                    <div class="edition-card glass-panel" data-video-id="WP0DCmcJBfc" data-start="638">
+                        <div class="edition-cover" style="background-image: url('{% static 'core/img/Rancho Rewind 2023-2024.jpg' %}')">
                             <div class="edition-number">IV</div>
                             <div class="play-overlay">
                                 <button class="play-btn-small" aria-label="Reproducir Rewind IV">
@@ -110,9 +139,8 @@
                         </div>
                         <h3>Rewind IV (2023 - 2024)</h3>
                     </div>
-                    <div class="edition-card glass-panel">
-                        <div class="edition-cover"
-                            style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+                    <div class="edition-card glass-panel" data-video-id="GYOEByaBrk4" data-start="524">
+                        <div class="edition-cover" style="background-image: url('{% static 'core/img/Rancho Rewind 2022.png' %}')">
                             <div class="edition-number">III</div>
                             <div class="play-overlay">
                                 <button class="play-btn-small" aria-label="Reproducir Rewind III">
@@ -125,9 +153,8 @@
                         </div>
                         <h3>Rewind III (2022)</h3>
                     </div>
-                    <div class="edition-card glass-panel">
-                        <div class="edition-cover"
-                            style="background-image: url('https://images.unsplash.com/photo-1470229722913-7c090be5f524?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+                    <div class="edition-card glass-panel" data-video-id="m7CwbfzUWIA" data-start="286">
+                        <div class="edition-cover" style="background-image: url('{% static 'core/img/Rancho Rewind 2021.jpg' %}')">
                             <div class="edition-number">II</div>
                             <div class="play-overlay">
                                 <button class="play-btn-small" aria-label="Reproducir Rewind II">
@@ -140,9 +167,8 @@
                         </div>
                         <h3>Rewind II (2021)</h3>
                     </div>
-                    <div class="edition-card glass-panel">
-                        <div class="edition-cover"
-                            style="background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+                    <div class="edition-card glass-panel" data-video-id="CSg5C2Vr-V4" data-start="525">
+                        <div class="edition-cover" style="background-image: url('{% static 'core/img/Rancho Rewind 2020.png' %}')">
                             <div class="edition-number">I</div>
                             <div class="play-overlay">
                                 <button class="play-btn-small" aria-label="Reproducir Rewind I">
@@ -166,11 +192,12 @@
             <button class="close-modal" id="closeEditionVideoModal"
                 style="top: 10px; right: 10px; z-index: 10;">&times;</button>
             <h2 class="modal-title" id="editionModalTitle" style="margin-bottom: 20px;">Rewind</h2>
-            <div class="video-container" style="border-radius: 10px; overflow: hidden; position: relative;">
-                <video id="editionVideoPlayer" controls style="width: 100%; border-radius: 10px;">
-                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-                    Tu navegador no soporta el elemento de video.
-                </video>
+            <div class="video-container"
+                style="border-radius: 10px; overflow: hidden; position: relative; padding-bottom: 56.25%; height: 0;">
+                <iframe id="editionVideoIframe" src=""
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
     </div>
@@ -180,7 +207,8 @@
         <div class="modal-content glass-panel">
             <button class="close-modal" id="closeModal">&times;</button>
             <h2 class="modal-title" id="modalTitle">Registro</h2>
-            <form class="auth-form" id="authForm">
+            <form class="auth-form" id="authForm" method="POST" action="{% url 'register' %}" enctype="multipart/form-data">
+                {% csrf_token %}
                 <div class="form-group register-only">
                     <label for="firstName">Nombre</label>
                     <input type="text" id="firstName" name="firstName" required placeholder="Tu nombre">
@@ -208,6 +236,22 @@
                 </div>
                 <button type="submit" class="submit-btn">Completar Registro</button>
             </form>
+        </div>
+    </div>
+
+    <!-- Modal de Perfil de Usuario -->
+    <div class="modal-overlay" id="userProfileModal">
+        <div class="modal-content glass-panel" style="max-width: 400px; text-align: center;">
+            <button class="close-modal" id="closeProfileModal">&times;</button>
+            <div class="profile-header" style="margin-top: 20px;">
+                <img id="modalProfilePhoto" src="" alt="Foto" style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--accent-1); object-fit: cover; margin-bottom: 20px;">
+                <h2 id="modalProfileName" class="modal-title" style="margin-bottom: 5px;">Nombre</h2>
+                <p id="modalProfileNickname" style="color: var(--accent-1); font-weight: 700; margin-bottom: 15px;">@nickname</p>
+            </div>
+            <div class="profile-details" style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px; margin-top: 20px;">
+                <p id="modalProfileRole" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);"></p>
+                <p id="modalProfileJoined" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;"></p>
+            </div>
         </div>
     </div>
 

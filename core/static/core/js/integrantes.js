@@ -10,11 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const integrantesData = [
         {
             id: 1,
-            name: "Matias Polanco",
-            role: "Fundador / Host",
-            integration: "2020",
+            name: "Matias Polanco (Gaffel)",
+            role: "EDITOR",
+            integration: "2017",
             image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-            desc: "El creador original de Rancho Rewind. Conocido por sus intros épicas y su dedicación para unir a toda la comunidad año tras año en una celebración sin igual.",
+            desc: "aweoneitor",
             video: "https://www.w3schools.com/html/mov_bbb.mp4",
             participations: ["Rancho Rewind I", "Rancho Rewind II", "Rancho Rewind III", "Rancho Rewind IV", "Rancho Rewind V"]
         },
