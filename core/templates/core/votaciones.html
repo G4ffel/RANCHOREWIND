@@ -94,180 +94,110 @@
 
     <main class="container">
         <div class="voting-accordion">
-            <!-- CATEGORÍA 1 -->
-            <div class="category-item">
-                <div class="category-header-bar glass-panel" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+            {% for item in categories_data %}
+            <div class="category-item {% if item.has_voted %}already-voted{% endif %}">
+                <div class="category-header-bar glass-panel" style="background-image: url('{{ item.category.background_url|default:"https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" }}');">
                     <div class="category-bar-info">
                         <span class="category-subtitle">LOS PREMIOS RANCHO REWIND V</span>
-                        <h2 class="category-title">Premio «Clip del Año»</h2>
+                        <h2 class="category-title">Premio «{{ item.category.title }}»</h2>
                     </div>
-                    <button class="expand-btn">VOTAR <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    {% if item.has_voted %}
+                        <div class="voted-badge">VOTO REGISTRADO</div>
+                    {% else %}
+                        <button class="expand-btn">VOTAR <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    {% endif %}
                 </div>
+                
                 <div class="category-content">
-                    <div class="category-desc-panel"><p>Descripción de la categoría...</p></div>
-                    <div class="nominees-grid">
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 1</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 2</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 3</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 4</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                    </div>
+                    {% if item.has_voted %}
+                        <!-- INTERFAZ DESPUÉS DE VOTAR -->
+                        <div class="voted-confirmation">
+                            {% if request.user.is_superuser %}
+                                <!-- EL ADMIN VE LOS RESULTADOS -->
+                                <div class="results-standings">
+                                    <h3 class="results-title">RESULTADOS EN TIEMPO REAL (ADMIN)</h3>
+                                    <div class="standings-layout">
+                                        {% for nominee in item.results %}
+                                            {% if forloop.first %}
+                                                <div class="winner-podium">
+                                                    <div class="winner-avatar btn-preview-clip" data-video="{{ nominee.video_url }}" style="background-image: url('{{ nominee.image_url }}'); background-color: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                                                        {% if not nominee.image_url %}<span style="font-size: 3rem; color: rgba(200, 155, 60, 0.2); font-weight: 900;">?</span>{% endif %}
+                                                        <div class="crown-icon">👑</div>
+                                                    </div>
+                                                    <div class="winner-info">
+                                                        <span class="rank-label">1ER LUGAR</span>
+                                                        <h4>{{ nominee.name }}</h4>
+                                                        <span class="vote-count-label">{{ nominee.vote_count }} Votos</span>
+                                                    </div>
+                                                </div>
+                                                <div class="runners-up">
+                                            {% else %}
+                                                <div class="runner-item">
+                                                    <span class="runner-rank">{{ forloop.counter }}º</span>
+                                                    <div class="runner-thumb" style="background-image: url('{{ nominee.image_url }}'); background-color: rgba(255,255,255,0.05); background-size: cover;">
+                                                        {% if not nominee.image_url %}<span style="font-size: 1rem; color: rgba(200, 155, 60, 0.1); font-weight: 900; display: flex; align-items: center; justify-content: center; height: 100%;">?</span>{% endif %}
+                                                    </div>
+                                                    <div class="runner-info">
+                                                        <h5>{{ nominee.name }}</h5>
+                                                        <span>{{ nominee.vote_count }} Votos</span>
+                                                    </div>
+                                                </div>
+                                            {% endif %}
+                                        {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <!-- EL USUARIO SOLO VE SU VOTO -->
+                                <div class="user-vote-confirmation" style="text-align: center; padding: 40px;">
+                                    <div class="success-icon" style="font-size: 4rem; color: #a855f7; margin-bottom: 20px;">✓</div>
+                                    <h3 style="color: #fff; font-family: 'Montserrat', sans-serif; font-size: 1.8rem; margin-bottom: 10px;">¡VOTO REGISTRADO!</h3>
+                                    <p style="color: rgba(255,255,255,0.6); font-family: 'Outfit', sans-serif;">Has votado correctamente por el <strong style="color: #ffd700;">{{ item.user_vote.nominee.name }}</strong>.</p>
+                                    <div class="thank-you" style="margin-top: 30px; color: #c89b3c; letter-spacing: 2px; font-weight: 900; font-size: 0.8rem;">GRACIAS POR PARTICIPAR</div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <!-- INTERFAZ DE VOTACIÓN -->
+                        <div class="category-desc-panel"><p>{{ item.category.description|default:"Selecciona a tu favorito para esta categoría. Haz clic en la imagen para ver el clip." }}</p></div>
+                        <div class="nominees-grid">
+                            {% for nominee in item.category.nominees.all %}
+                            <div class="nominee-card" data-video="{{ nominee.video_url|default:"/static/core/vid/polanco-clip.mp4" }}">
+                                <div class="nominee-poster btn-preview-clip" style="background-image: url('{{ nominee.image_url }}'); background-color: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center;">
+                                    {% if not nominee.image_url %}
+                                        <span style="font-size: 5rem; color: rgba(200, 155, 60, 0.2); font-family: 'Montserrat', sans-serif; font-weight: 900;">?</span>
+                                    {% endif %}
+                                    <div class="nominee-overlay">
+                                        <div class="play-indicator"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+                                        <h3>{{ nominee.name }}</h3>
+                                    </div>
+                                </div>
+                                <form action="{% url 'emitir_voto' %}" method="POST" class="vote-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="nominee_id" value="{{ nominee.id }}">
+                                    <button type="submit" class="vote-btn">VOTAR</button>
+                                </form>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
                 </div>
             </div>
-
-            <!-- CATEGORÍA 2 -->
-            <div class="category-item">
-                <div class="category-header-bar glass-panel" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
-                    <div class="category-bar-info"><span class="category-subtitle">LOS PREMIOS RANCHO REWIND V</span><h2 class="category-title">Categoría 2</h2></div>
-                    <button class="expand-btn">VOTAR <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                </div>
-                <div class="category-content">
-                    <div class="category-desc-panel"><p>Descripción de la categoría...</p></div>
-                    <div class="nominees-grid">
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 1</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 2</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 3</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 4</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CATEGORÍA 3 -->
-            <div class="category-item">
-                <div class="category-header-bar glass-panel" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
-                    <div class="category-bar-info"><span class="category-subtitle">LOS PREMIOS RANCHO REWIND V</span><h2 class="category-title">Categoría 3</h2></div>
-                    <button class="expand-btn">VOTAR <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                </div>
-                <div class="category-content">
-                    <div class="category-desc-panel"><p>Descripción de la categoría...</p></div>
-                    <div class="nominees-grid">
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 1</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 2</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 3</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 4</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CATEGORÍA 4 -->
-            <div class="category-item">
-                <div class="category-header-bar glass-panel" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
-                    <div class="category-bar-info"><span class="category-subtitle">LOS PREMIOS RANCHO REWIND V</span><h2 class="category-title">Categoría 4</h2></div>
-                    <button class="expand-btn">VOTAR <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                </div>
-                <div class="category-content">
-                    <div class="category-desc-panel"><p>Descripción de la categoría...</p></div>
-                    <div class="nominees-grid">
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 1</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 2</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 3</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 4</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CATEGORÍA 5 -->
-            <div class="category-item">
-                <div class="category-header-bar glass-panel" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
-                    <div class="category-bar-info"><span class="category-subtitle">LOS PREMIOS RANCHO REWIND V</span><h2 class="category-title">Categoría 5</h2></div>
-                    <button class="expand-btn">VOTAR <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                </div>
-                <div class="category-content">
-                    <div class="category-desc-panel"><p>Descripción de la categoría...</p></div>
-                    <div class="nominees-grid">
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 1</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 2</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 3</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 4</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CATEGORÍA 6 -->
-            <div class="category-item">
-                <div class="category-header-bar glass-panel" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
-                    <div class="category-bar-info"><span class="category-subtitle">LOS PREMIOS RANCHO REWIND V</span><h2 class="category-title">Categoría 6</h2></div>
-                    <button class="expand-btn">VOTAR <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                </div>
-                <div class="category-content">
-                    <div class="category-desc-panel"><p>Descripción de la categoría...</p></div>
-                    <div class="nominees-grid">
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 1</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 2</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 3</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 4</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CATEGORÍA 7 -->
-            <div class="category-item">
-                <div class="category-header-bar glass-panel" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
-                    <div class="category-bar-info"><span class="category-subtitle">LOS PREMIOS RANCHO REWIND V</span><h2 class="category-title">Categoría 7</h2></div>
-                    <button class="expand-btn">VOTAR <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                </div>
-                <div class="category-content">
-                    <div class="category-desc-panel"><p>Descripción de la categoría...</p></div>
-                    <div class="nominees-grid">
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 1</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 2</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 3</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 4</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CATEGORÍA 8 -->
-            <div class="category-item">
-                <div class="category-header-bar glass-panel" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
-                    <div class="category-bar-info"><span class="category-subtitle">LOS PREMIOS RANCHO REWIND V</span><h2 class="category-title">Categoría 8</h2></div>
-                    <button class="expand-btn">VOTAR <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                </div>
-                <div class="category-content">
-                    <div class="category-desc-panel"><p>Descripción de la categoría...</p></div>
-                    <div class="nominees-grid">
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 1</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 2</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 3</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 4</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CATEGORÍA 9 -->
-            <div class="category-item">
-                <div class="category-header-bar glass-panel" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
-                    <div class="category-bar-info"><span class="category-subtitle">LOS PREMIOS RANCHO REWIND V</span><h2 class="category-title">Categoría 9</h2></div>
-                    <button class="expand-btn">VOTAR <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                </div>
-                <div class="category-content">
-                    <div class="category-desc-panel"><p>Descripción de la categoría...</p></div>
-                    <div class="nominees-grid">
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 1</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 2</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 3</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 4</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CATEGORÍA 10 -->
-            <div class="category-item">
-                <div class="category-header-bar glass-panel" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
-                    <div class="category-bar-info"><span class="category-subtitle">LOS PREMIOS RANCHO REWIND V</span><h2 class="category-title">Categoría 10</h2></div>
-                    <button class="expand-btn">VOTAR <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                </div>
-                <div class="category-content">
-                    <div class="category-desc-panel"><p>Descripción de la categoría...</p></div>
-                    <div class="nominees-grid">
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 1</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 2</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 3</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                        <div class="nominee-card"><div class="nominee-poster" style="background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"><div class="nominee-overlay"><h3>Opción 4</h3></div></div><button class="vote-btn">VOTAR</button></div>
-                    </div>
-                </div>
-            </div>
+            {% endfor %}
         </div>
     </main>
+
+    <!-- Modal para Previsualizar Clip -->
+    <div class="modal-overlay" id="clipPreviewModal">
+        <div class="modal-content glass-panel" style="max-width: 900px; padding: 0; overflow: hidden; border: 1px solid #c89b3c;">
+            <button class="close-modal" id="closeClipModal" style="z-index: 100;">&times;</button>
+            <div class="video-container" style="background: #000; width: 100%; aspect-ratio: 16/9;">
+                <video id="previewVideo" controls style="width: 100%; height: 100%;">
+                    <source src="" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </div>
     <!-- Modal de Perfil de Usuario -->
     <div class="modal-overlay" id="userProfileModal">
         <div class="modal-content glass-panel" style="max-width: 400px; text-align: center;">

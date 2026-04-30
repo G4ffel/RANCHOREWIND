@@ -54,6 +54,7 @@ class Nominee(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='nominees', verbose_name="Categoría")
     name = models.CharField(max_length=200, verbose_name="Nombre/Opción")
     image_url = models.URLField(max_length=500, blank=True, null=True, verbose_name="URL Imagen")
+    video_url = models.URLField(max_length=500, blank=True, null=True, verbose_name="URL Video/Clip")
     
     def __str__(self):
         return f"{self.name} - {self.category.title}"

@@ -190,17 +190,25 @@
     transform: translateY(-5px);
 }
 
+.vote-form {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
 .vote-btn {
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.3);
     color: #fff;
-    padding: 12px;
+    padding: 12px 30px;
     border-radius: 5px;
     font-family: 'Outfit', sans-serif;
     font-weight: 700;
     letter-spacing: 2px;
     cursor: pointer;
     transition: all 0.3s ease;
+    width: auto;
+    min-width: 150px;
 }
 
 .nominee-card.selected .vote-btn,
@@ -208,4 +216,156 @@
     background: #ffd700;
     color: #000;
     border-color: #ffd700;
+}
+
+/* --- ESTILOS DE RESULTADOS Y PODIO --- */
+
+.voted-badge {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: rgba(168, 85, 247, 0.2);
+    border: 1px solid #a855f7;
+    color: #a855f7;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    backdrop-filter: blur(5px);
+}
+
+.category-item.already-voted {
+    border-color: rgba(168, 85, 247, 0.3);
+}
+
+.results-standings {
+    padding: 20px;
+    background: rgba(255, 215, 0, 0.03);
+    border-radius: 15px;
+}
+
+.results-title {
+    color: #ffd700;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.standings-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* GANADOR (1er LUGAR) */
+.winner-podium {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.winner-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    border: 5px solid #ffd700;
+    position: relative;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+}
+
+.crown-icon {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 4rem;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+    animation: floatTrophy 3s ease-in-out infinite;
+}
+
+.winner-info {
+    text-align: center;
+}
+
+.rank-label {
+    display: block;
+    color: #ffd700;
+    font-weight: 900;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+.winner-info h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    color: #fff;
+    margin: 0;
+    text-transform: uppercase;
+    font-weight: 900;
+}
+
+.vote-count-label {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+/* FINALISTAS (2do y 3er LUGAR) */
+.runners-up {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+.runner-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    opacity: 0.8;
+}
+
+.runner-rank {
+    font-weight: 900;
+    color: rgba(255,255,255,0.3);
+    font-size: 1.2rem;
+}
+
+.runner-thumb {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    object-fit: cover;
+}
+
+.runner-info h5 {
+    color: #fff;
+    margin: 0;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.runner-info span {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+}
+
+@keyframes floatTrophy {
+    0%, 100% { transform: translateX(-50%) translateY(0) rotate(-5deg); }
+    50% { transform: translateX(-50%) translateY(-15px) rotate(5deg); }
 }

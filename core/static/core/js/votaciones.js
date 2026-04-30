@@ -1,39 +1,58 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --------------------------------------------------------
-    // PÁGINA DE VOTACIONES (Votaciones.html) - Acordeón
+    // PÁGINA DE VOTACIONES - Acordeón
     // --------------------------------------------------------
     const categoryHeaders = document.querySelectorAll('.category-header-bar');
     
-    if (categoryHeaders.length > 0) {
-        categoryHeaders.forEach(header => {
-            header.addEventListener('click', () => {
-                const item = header.parentElement;
-                item.classList.toggle('active');
-            });
+    categoryHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const item = header.parentElement;
+            item.classList.toggle('active');
+        });
+    });
+
+    // --------------------------------------------------------
+    // PREVISUALIZACIÓN DE CLIPS (MODAL)
+    // --------------------------------------------------------
+    const clipModal = document.getElementById('clipPreviewModal');
+    const closeClipModal = document.getElementById('closeClipModal');
+    const previewVideo = document.getElementById('previewVideo');
+    const nomineeImages = document.querySelectorAll('.btn-preview-clip');
+
+    nomineeImages.forEach(img => {
+        img.addEventListener('click', (e) => {
+            e.stopPropagation();
+            
+            // Intentar obtener el video del propio elemento o de la tarjeta padre
+            let videoUrl = img.getAttribute('data-video');
+            if (!videoUrl) {
+                const card = img.closest('.nominee-card');
+                if (card) videoUrl = card.getAttribute('data-video');
+            }
+            
+            if (videoUrl) {
+                previewVideo.src = videoUrl;
+                clipModal.classList.add('active');
+                previewVideo.play();
+            }
+        });
+    });
+
+    // Cerrar Modal de Video
+    if (closeClipModal) {
+        closeClipModal.addEventListener('click', () => {
+            clipModal.classList.remove('active');
+            previewVideo.pause();
+            previewVideo.src = "";
         });
     }
 
-    const nomineeCards = document.querySelectorAll('.nominee-card');
-    
-    if (nomineeCards.length > 0) {
-        nomineeCards.forEach(card => {
-            const voteBtn = card.querySelector('.vote-btn');
-            
-            card.addEventListener('click', () => {
-                const parentGrid = card.closest('.nominees-grid');
-                
-                if (parentGrid) {
-                    const siblingCards = parentGrid.querySelectorAll('.nominee-card');
-                    siblingCards.forEach(c => {
-                        c.classList.remove('selected');
-                        const btn = c.querySelector('.vote-btn');
-                        if (btn) btn.textContent = 'VOTAR';
-                    });
-                }
-                
-                card.classList.add('selected');
-                if (voteBtn) voteBtn.textContent = 'VOTADO ✓';
-            });
-        });
-    }
+    // Cerrar al hacer clic fuera
+    window.addEventListener('click', (e) => {
+        if (e.target === clipModal) {
+            clipModal.classList.remove('active');
+            previewVideo.pause();
+            previewVideo.src = "";
+        }
+    });
 });
