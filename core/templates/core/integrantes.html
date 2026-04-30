@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 
@@ -9,8 +10,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;500;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/integrantes.css">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/integrantes.css' %}">
 </head>
 
 <body class="page-integrantes">
@@ -20,10 +21,10 @@
             <span class="brand-text">RANCHOREWIND</span>
         </div>
         <ul class="nav-links">
-            <li><a href="inicio.html">Home</a></li>
-            <li><a href="rewind.html">Rewind V</a></li>
-            <li><a href="integrantes.html" class="active">Integrantes</a></li>
-            <li><a href="Votaciones.html">Votaciones</a></li>
+            <li><a href="{% url 'inicio' %}">Home</a></li>
+            <li><a href="{% url 'rewind' %}">Rewind V</a></li>
+            <li><a href="{% url 'integrantes' %}" class="active">Integrantes</a></li>
+            <li><a href="{% url 'votaciones' %}">Votaciones</a></li>
         </ul>
         <div class="nav-user">
             <img src="https://ui-avatars.com/api/?name=Usuario+Demo&background=a855f7&color=fff" alt="Usuario"
@@ -61,7 +62,7 @@
                 </p>
             </div>
             <div class="voting-header-image">
-                <img src="./img/logo.png" alt="Avatar Integrante"
+                <img src="{% static 'core/img/logo.png' %}" alt="Avatar Integrante"
                     style="border: none; animation: floatTrophy 6s ease-in-out infinite;">
             </div>
         </div>
@@ -167,8 +168,8 @@
         <p>&copy; 2026 RANCHOREWIND V. Todos los derechos reservados.</p>
     </footer>
 
-    <script src="js/script.js"></script>
-    <script src="js/integrantes.js"></script>
+    <script src="{% static 'core/js/script.js' %}"></script>
+    <script src="{% static 'core/js/integrantes.js' %}"></script>
 </body>
 
 </html>

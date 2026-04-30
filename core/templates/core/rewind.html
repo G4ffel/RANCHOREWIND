@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 
@@ -9,8 +10,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;500;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/rewind.css">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/rewind.css' %}">
 </head>
 
 <body>
@@ -20,10 +21,10 @@
             <span class="brand-text">RANCHOREWIND</span>
         </div>
         <ul class="nav-links">
-            <li><a href="inicio.html">Home</a></li>
-            <li><a href="rewind.html" class="active">Rewind V</a></li>
-            <li><a href="integrantes.html">Integrantes</a></li>
-            <li><a href="Votaciones.html">Votaciones</a></li>
+            <li><a href="{% url 'inicio' %}">Home</a></li>
+            <li><a href="{% url 'rewind' %}" class="active">Rewind V</a></li>
+            <li><a href="{% url 'integrantes' %}">Integrantes</a></li>
+            <li><a href="{% url 'votaciones' %}">Votaciones</a></li>
         </ul>
         <div class="nav-user">
             <img src="https://ui-avatars.com/api/?name=Usuario+Demo&background=a855f7&color=fff" alt="Usuario"
@@ -105,9 +106,8 @@
                     <p>Revive la magia de los años pasados. El legado de Rancho Rewind.</p>
                 </div>
                 <div class="editions-grid">
-                    <div class="edition-card glass-panel">
-                        <div class="edition-cover"
-                            style="background-image: url('https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+                    <div class="edition-card glass-panel" data-video-id="dQw4w9WgXcQ">
+                        <div class="edition-cover" style="background-image: url('{% static 'core/img/Rancho Rewind 2023-2024.jpg' %}')">
                             <div class="edition-number">IV</div>
                             <div class="play-overlay">
                                 <button class="play-btn-small" aria-label="Reproducir Rewind IV">
@@ -120,9 +120,8 @@
                         </div>
                         <h3>Rewind IV (2023 - 2024)</h3>
                     </div>
-                    <div class="edition-card glass-panel">
-                        <div class="edition-cover"
-                            style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+                    <div class="edition-card glass-panel" data-video-id="dQw4w9WgXcQ">
+                        <div class="edition-cover" style="background-image: url('{% static 'core/img/Rancho Rewind 2022.png' %}')">
                             <div class="edition-number">III</div>
                             <div class="play-overlay">
                                 <button class="play-btn-small" aria-label="Reproducir Rewind III">
@@ -135,9 +134,8 @@
                         </div>
                         <h3>Rewind III (2022)</h3>
                     </div>
-                    <div class="edition-card glass-panel">
-                        <div class="edition-cover"
-                            style="background-image: url('https://images.unsplash.com/photo-1470229722913-7c090be5f524?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+                    <div class="edition-card glass-panel" data-video-id="dQw4w9WgXcQ">
+                        <div class="edition-cover" style="background-image: url('{% static 'core/img/Rancho Rewind 2021.jpg' %}')">
                             <div class="edition-number">II</div>
                             <div class="play-overlay">
                                 <button class="play-btn-small" aria-label="Reproducir Rewind II">
@@ -150,9 +148,8 @@
                         </div>
                         <h3>Rewind II (2021)</h3>
                     </div>
-                    <div class="edition-card glass-panel">
-                        <div class="edition-cover"
-                            style="background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+                    <div class="edition-card glass-panel" data-video-id="CSg5C2Vr-V4" data-start="525">
+                        <div class="edition-cover" style="background-image: url('{% static 'core/img/Rancho Rewind 2020.png' %}')">
                             <div class="edition-number">I</div>
                             <div class="play-overlay">
                                 <button class="play-btn-small" aria-label="Reproducir Rewind I">
@@ -176,11 +173,14 @@
             <button class="close-modal" id="closeEditionVideoModal"
                 style="top: 10px; right: 10px; z-index: 10;">&times;</button>
             <h2 class="modal-title" id="editionModalTitle" style="margin-bottom: 20px;">Rewind</h2>
-            <div class="video-container" style="border-radius: 10px; overflow: hidden; position: relative;">
-                <video id="editionVideoPlayer" controls style="width: 100%; border-radius: 10px;">
-                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-                    Tu navegador no soporta el elemento de video.
-                </video>
+            <div class="video-container"
+                style="border-radius: 10px; overflow: hidden; position: relative; padding-bottom: 56.25%; height: 0;">
+                <iframe id="editionVideoIframe" src=""
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
             </div>
         </div>
     </div>
@@ -221,8 +221,8 @@
         </div>
     </div>
 
-    <script src="js/script.js"></script>
-    <script src="js/rewind.js"></script>
+    <script src="{% static 'core/js/script.js' %}"></script>
+    <script src="{% static 'core/js/rewind.js' %}"></script>
 </body>
 
 </html>

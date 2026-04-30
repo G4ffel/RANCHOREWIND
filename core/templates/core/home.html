@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 
@@ -9,8 +10,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;500;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/rewind.css">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/rewind.css' %}">
 </head>
 
 <body>
@@ -20,10 +21,10 @@
             <span class="brand-text">RANCHOREWIND</span>
         </div>
         <ul class="nav-links">
-            <li><a href="inicio.html">Home</a></li>
-            <li><a href="rewind.html" class="active">Rewind V</a></li>
-            <li><a href="integrantes.html">Integrantes</a></li>
-            <li><a href="Votaciones.html">Votaciones</a></li>
+            <li><a href="{% url 'inicio' %}">Home</a></li>
+            <li><a href="{% url 'rewind' %}" class="active">Rewind V</a></li>
+            <li><a href="{% url 'integrantes' %}">Integrantes</a></li>
+            <li><a href="{% url 'votaciones' %}">Votaciones</a></li>
         </ul>
         <div class="nav-auth" style="display: flex; gap: 15px;">
             <button class="nav-btn login-btn" id="loginBtn">Iniciar Sesión</button>
@@ -210,8 +211,8 @@
         </div>
     </div>
 
-    <script src="js/script.js"></script>
-    <script src="js/home.js"></script>
+    <script src="{% static 'core/js/script.js' %}"></script>
+    <script src="{% static 'core/js/home.js' %}"></script>
 </body>
 
 </html>

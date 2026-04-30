@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 
@@ -9,8 +10,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;500;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/inicio.css">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/inicio.css' %}">
 </head>
 
 <body class="page-inicio">
@@ -27,10 +28,10 @@
             <span class="brand-text">RANCHOREWIND</span>
         </div>
         <ul class="nav-links">
-            <li><a href="inicio.html" class="active">Home</a></li>
-            <li><a href="rewind.html">Rewind V</a></li>
-            <li><a href="integrantes.html">Integrantes</a></li>
-            <li><a href="Votaciones.html">Votaciones</a></li>
+            <li><a href="{% url 'inicio' %}" class="active">Home</a></li>
+            <li><a href="{% url 'rewind' %}">Rewind V</a></li>
+            <li><a href="{% url 'integrantes' %}">Integrantes</a></li>
+            <li><a href="{% url 'votaciones' %}">Votaciones</a></li>
         </ul>
         <div class="nav-user">
             <img src="https://ui-avatars.com/api/?name=Usuario+Demo&background=a855f7&color=fff" alt="Usuario"
@@ -121,42 +122,42 @@
                     <!-- Tarjeta Rewind V -->
                     <div class="news-card glass-panel">
                         <div class="news-image"
-                            style="background-image: url('./img/Gemini_Generated_Image_raivptraivptraiv.png')">
+                            style="background-image: url('{% static 'core/img/Gemini_Generated_Image_raivptraivptraiv.png' %}')">
                         </div>
                         <div class="news-content">
                             <span class="news-date">El Evento Principal</span>
                             <h3>Rewind V</h3>
                             <p>Visualiza el tráiler completo, conoce a todos los asistentes confirmados y prepárate para
                                 el evento del año.</p>
-                            <a href="rewind.html" class="read-more">Ir a Rewind V &rarr;</a>
+                            <a href="{% url 'rewind' %}" class="read-more">Ir a Rewind V &rarr;</a>
                         </div>
                     </div>
 
                     <!-- Tarjeta Integrantes -->
                     <div class="news-card glass-panel">
                         <div class="news-image"
-                            style="background-image: url('./img/Gemini_Generated_Image_sa9a6zsa9a6zsa9a.png')">
+                            style="background-image: url('{% static 'core/img/Gemini_Generated_Image_sa9a6zsa9a6zsa9a.png' %}')">
                         </div>
                         <div class="news-content">
                             <span class="news-date">Las fokins leyendas</span>
                             <h3>Los Integrantes</h3>
                             <p>Descubre quiénes forman parte del núcleo de Rancho Rewind. Explora sus perfiles
                                 interactivos y revive sus mejores clips.</p>
-                            <a href="integrantes.html" class="read-more">Ver Integrantes &rarr;</a>
+                            <a href="{% url 'integrantes' %}" class="read-more">Ver Integrantes &rarr;</a>
                         </div>
                     </div>
 
                     <!-- Tarjeta Votaciones -->
                     <div class="news-card glass-panel">
                         <div class="news-image"
-                            style="background-image: url('./img/Gemini_Generated_Image_2vyawe2vyawe2vya.png')">
+                            style="background-image: url('{% static 'core/img/Gemini_Generated_Image_2vyawe2vyawe2vya.png' %}')">
                         </div>
                         <div class="news-content">
                             <span class="news-date">Tu Voz Cuenta</span>
                             <h3>Votaciones</h3>
                             <p>Próximamente podrás emitir tus votos para las distintas categorías de la comunidad. Ayuda
                                 a elegir a los ganadores de este año.</p>
-                            <a href="votaciones.html" class="read-more">Ir a Votaciones &rarr;</a>
+                            <a href="{% url 'votaciones' %}" class="read-more">Ir a Votaciones &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -166,8 +167,8 @@
     <footer class="main-footer">
         <p>&copy; 2026 RANCHOREWIND V. Todos los derechos reservados.</p>
     </footer>
-    <script src="js/script.js"></script>
-    <script src="js/inicio.js"></script>
+    <script src="{% static 'core/js/script.js' %}"></script>
+    <script src="{% static 'core/js/inicio.js' %}"></script>
 </body>
 
 </html>
