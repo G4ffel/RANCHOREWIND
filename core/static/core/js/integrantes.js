@@ -10,64 +10,82 @@ document.addEventListener('DOMContentLoaded', () => {
     const integrantesData = [
         {
             id: 1,
-            name: "Matias Polanco (Gaffel)",
+            name: "Matias",
+            nickname: "Gaffel",
             role: "EDITOR",
             integration: "2017",
-            image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+            image: "/static/core/img/polanco-img.png",
+            cover: "/static/core/img/polanco-cover.png",
+            poster: "/static/core/img/polanco-img.png",
             desc: "aweoneitor",
-            video: "https://www.w3schools.com/html/mov_bbb.mp4",
+            video: "/static/core/vid/polanco-clip.mp4",
             participations: ["Rancho Rewind I", "Rancho Rewind II", "Rancho Rewind III", "Rancho Rewind IV", "Rancho Rewind V"]
         },
         {
             id: 2,
-            name: "El Primo",
-            role: "Co-Host / Creador",
-            integration: "2021",
-            image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-            desc: "La mano derecha del evento. Responsable de recopilar los clips más graciosos de la temporada y de mantener viva la energía del chat durante toda la transmisión.",
+            name: "MIGUEL",
+            nickname: "MickeyTurbinas",
+            role: "MIGUEL",
+            integration: "2015",
+            image: "/static/core/img/miguel-img.png",
+            cover: "/static/core/img/miguel-cover.png",
+            poster: "/static/core/img/miguel-img.png",
+            desc: "SOY EL MIGUEL",
             video: "https://www.w3schools.com/html/mov_bbb.mp4",
-            participations: ["Rancho Rewind II", "Rancho Rewind III", "Rancho Rewind IV", "Rancho Rewind V"]
+            participations: ["Rancho Rewind I", "Rancho Rewind II", "Rancho Rewind III", "Rancho Rewind IV", "Rancho Rewind V"]
         },
         {
             id: 3,
-            name: "La Jefa",
-            role: "Productora",
-            integration: "2023",
-            image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-            desc: "La mente maestra detrás de cámaras. Se encarga de que todo el evento fluya sin problemas técnicos, gestionando la calidad y los invitados especiales.",
+            name: "Camilo",
+            nickname: "JoePino",
+            role: "Rage baiter",
+            integration: "2015",
+            image: "/static/core/img/joepino-img.png",
+            cover: "/static/core/img/joepino-cover.png",
+            poster: "/static/core/img/joepino-img.png",
+            desc: "ULTRA GAY",
             video: "https://www.w3schools.com/html/mov_bbb.mp4",
-            participations: ["Rancho Rewind IV", "Rancho Rewind V"]
+            participations: ["Rancho Rewind I", "Rancho Rewind II", "Rancho Rewind III", "Rancho Rewind IV", "Rancho Rewind V"]
         },
         {
             id: 4,
-            name: "Ninja Oscuro",
-            role: "Editor Estrella",
-            integration: "2020",
-            image: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-            desc: "El hechicero de Premiere Pro. Pasa horas sin dormir para asegurarse de que las transiciones sean perfectas, épicas y dignas de un premio Óscar.",
+            name: "Moreno",
+            nickname: "Hiroi",
+            role: "OTAKU SUPREMO",
+            integration: "2017",
+            image: "/static/core/img/moreno-img.png",
+            cover: "/static/core/img/moreno-cover.png",
+            poster: "/static/core/img/moreno-img.png",
+            desc: "NEGRO OTAKU Y VIRGEN",
             video: "https://www.w3schools.com/html/mov_bbb.mp4",
             participations: ["Rancho Rewind I", "Rancho Rewind II", "Rancho Rewind III", "Rancho Rewind IV", "Rancho Rewind V"]
         },
         {
             id: 5,
-            name: "Chica Gamer",
-            role: "Caster",
-            integration: "2022",
-            image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-            desc: "La voz de los torneos. Con su energía inigualable, relata los mejores momentos de la comunidad con pasión y conocimiento.",
+            name: "Juan Pablo",
+            nickname: "Waripo",
+            role: "Juan",
+            integration: "2015",
+            image: "/static/core/img/juan-img.png",
+            cover: "/static/core/img/juan-cover.png",
+            poster: "/static/core/img/juan-img.png",
+            desc: "EL JUAN",
             video: "https://www.w3schools.com/html/mov_bbb.mp4",
-            participations: ["Rancho Rewind III", "Rancho Rewind IV", "Rancho Rewind V"]
+            participations: ["Rancho Rewind I", "Rancho Rewind II", "Rancho Rewind III", "Rancho Rewind IV", "Rancho Rewind V"]
         },
         {
             id: 6,
-            name: "Señor Acero",
-            role: "Diseñador 3D",
-            integration: "2021",
-            image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-            desc: "El genio detrás de la estética. Cada estatuilla, animación y overlay metálico que ves en pantalla fue forjado por él.",
+            name: "Italo",
+            nickname: "TORINO90Z",
+            role: "BOT",
+            integration: "2017",
+            image: "/static/core/img/italo-img.png",
+            cover: "/static/core/img/italo-cover.png",
+            poster: "/static/core/img/italo-img.png",
+            desc: "THE BOT MAN / IRON MAN/ CIBORG",
             video: "https://www.w3schools.com/html/mov_bbb.mp4",
-            participations: ["Rancho Rewind II", "Rancho Rewind V"]
-        }
+            participations: ["Rancho Rewind I", "Rancho Rewind II", "Rancho Rewind III", "Rancho Rewind IV", "Rancho Rewind V"]
+        },
     ];
 
     if (integrantesGrid) {
@@ -83,11 +101,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="integrante-banner-content">
                         <div class="integrante-banner-info">
                             <h3>${person.name}</h3>
-                            <p>${person.role}</p>
+                            <p>${person.nickname || person.role}</p>
                         </div>
                     </div>
                 `;
-                
+
                 card.addEventListener('click', () => {
                     const modalBg = document.getElementById('modalIntegranteBg');
                     const modalName = document.getElementById('modalIntegranteName');
@@ -97,14 +115,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     const modalInfoIntegration = document.getElementById('modalInfoIntegration');
                     const vidObj = document.getElementById('modalIntegranteVideo');
                     const participationsList = document.getElementById('modalParticipations');
-                    
-                    if (modalBg) modalBg.style.backgroundImage = `url('${person.image}')`;
+
+                    if (modalBg) {
+                        const bgImage = person.cover || person.image;
+                        modalBg.style.backgroundImage = `url('${bgImage}')`;
+                    }
                     if (modalName) modalName.textContent = person.name;
-                    if (modalRole) modalRole.textContent = `La Leyenda de ${person.role}`;
+                    if (modalRole) modalRole.textContent = person.nickname || person.name;
                     if (modalInfoRole) modalInfoRole.textContent = person.role;
                     if (modalInfoIntegration) modalInfoIntegration.textContent = person.integration;
                     if (modalDesc) modalDesc.textContent = person.desc;
-                    
+
                     // Renderizar participaciones (ahora en la columna vertical del bottom)
                     if (participationsList) {
                         participationsList.innerHTML = '';
@@ -120,10 +141,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         vidObj.src = person.video;
                         vidObj.load();
                     }
-                    
+
                     integranteModal.classList.add('active');
                     document.body.style.overflow = 'hidden';
-                    
+
                     // Reset scroll to top
                     const modalContent = document.querySelector('.integrante-modal-content');
                     if (modalContent) modalContent.scrollTop = 0;
@@ -141,8 +162,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (searchInput) {
             searchInput.addEventListener('input', (e) => {
                 const term = e.target.value.toLowerCase();
-                const filtered = integrantesData.filter(p => 
-                    p.name.toLowerCase().includes(term) || 
+                const filtered = integrantesData.filter(p =>
+                    p.name.toLowerCase().includes(term) ||
                     p.role.toLowerCase().includes(term)
                 );
                 renderIntegrantes(filtered);
