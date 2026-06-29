@@ -340,7 +340,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    max-height: 550px;
+    max-height: 480px;
 }
 
 /* Scrollbar Personalizado */
