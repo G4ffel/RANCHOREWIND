@@ -362,6 +362,32 @@ body {
     background: rgba(255, 255, 255, 0.3);
 }
 
+/* Scrollbar para la lista de premios en perfil */
+#modalProfileAwardsList {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 215, 0, 0.3) rgba(0, 0, 0, 0.2);
+}
+
+#modalProfileAwardsList::-webkit-scrollbar {
+    width: 6px;
+}
+
+#modalProfileAwardsList::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+#modalProfileAwardsList::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+#modalProfileAwardsList::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.6);
+}
+
+
 /* Tarjetas de Asistentes */
 .attendee-card {
     display: flex;
@@ -768,10 +794,7 @@ body {
     font-weight: 900;
     font-size: 1.5rem;
     letter-spacing: -1px;
-    background: linear-gradient(135deg, #ffffff 0%, var(--accent-1) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: #ffffff;
 }
 
 .nav-links {
@@ -1081,5 +1104,30 @@ body {
         transform: translateY(0);
     }
 }
+
+/* ====================================================
+   DESACTIVAR ANIMACIONES DE MOVIMIENTO/ESCALA EN HOVER
+==================================================== */
+.glass-panel:hover,
+.news-card:hover,
+.category-item:hover,
+.admin-container:hover,
+.member-card:hover,
+.voting-card:hover,
+.expand-btn:hover,
+.logout-btn:hover,
+.play-btn:hover,
+.user-avatar:hover,
+.nav-btn:hover,
+.submit-btn:hover,
+.hero-badge:hover,
+.news-card:hover .news-image {
+    transform: none !important;
+}
+
+.main-nav.glass-panel:hover {
+    transform: translateX(-50%) !important;
+}
+
 
 

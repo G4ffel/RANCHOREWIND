@@ -22,9 +22,13 @@
         </div>
         <ul class="nav-links">
             <li><a href="{% url 'inicio' %}">Home</a></li>
-            <li><a href="{% url 'rewind' %}">Rewind V</a></li>
+            <li><a href="{% url 'rewind' %}" class="active">Rewind V</a></li>
             <li><a href="{% url 'integrantes' %}">Integrantes</a></li>
             <li><a href="{% url 'votaciones' %}">Votaciones</a></li>
+            <li><a href="{% url 'ranking' %}">Ranking</a></li>
+            {% if user.is_staff %}
+            <li><a href="{% url 'admin_panel' %}">Panel</a></li>
+            {% endif %}
         </ul>
         <div class="nav-user">
             <!-- CAMPANITA Y MENÚ DE NOTIFICACIONES -->
@@ -55,15 +59,15 @@
             {% if user.profile.photo %}
             <img src="{{ user.profile.photo.url }}" alt="Usuario" class="user-avatar clickable-profile"
                 data-username="{{ user.username }}" data-fullname="{{ user.get_full_name }}"
-                data-role="{% if user.is_staff %}Staff{% else %}Miembro{% endif %}"
-                data-joined="{{ user.date_joined|date:'F Y' }}" data-photo="{{ user.profile.photo.url }}"
+                data-role="{% if user.is_staff %}Staff{% elif user.profile.rango == 'rewind' %}Rewind{% elif user.profile.rango == 'legado' %}Legado{% else %}Invitado{% endif %}"
+                data-joined="{{ user.profile.ano_integracion }}" data-photo="{{ user.profile.photo.url }}"
                 style="cursor: pointer; object-fit: cover;">
             {% else %}
             <img src="https://ui-avatars.com/api/?name={{ user.first_name }}+{{ user.last_name }}&background=a855f7&color=fff"
                 alt="Usuario" class="user-avatar clickable-profile" data-username="{{ user.username }}"
                 data-fullname="{{ user.get_full_name }}"
-                data-role="{% if user.is_staff %}Staff{% else %}Miembro{% endif %}"
-                data-joined="{{ user.date_joined|date:'F Y' }}"
+                data-role="{% if user.is_staff %}Staff{% elif user.profile.rango == 'rewind' %}Rewind{% elif user.profile.rango == 'legado' %}Legado{% else %}Invitado{% endif %}"
+                data-joined="{{ user.profile.ano_integracion }}"
                 data-photo="https://ui-avatars.com/api/?name={{ user.first_name }}+{{ user.last_name }}&background=a855f7&color=fff"
                 style="cursor: pointer; object-fit: cover;">
             {% endif %}
@@ -137,8 +141,8 @@
                         {% for user in users %}
                         <div class="attendee-card" data-username="{{ user.username }}"
                             data-fullname="{{ user.get_full_name }}"
-                            data-role="{% if user.is_staff %}Staff{% else %}Miembro{% endif %}"
-                            data-joined="{{ user.date_joined|date:'F Y' }}"
+                            data-role="{% if user.is_staff %}Staff{% elif user.profile.rango == 'rewind' %}Rewind{% elif user.profile.rango == 'legado' %}Legado{% else %}Invitado{% endif %}"
+                            data-joined="{{ user.profile.ano_integracion }}"
                             data-photo="{% if user.profile.photo %}{{ user.profile.photo.url }}{% else %}https://ui-avatars.com/api/?name={{ user.first_name }}+{{ user.last_name }}&background=a855f7&color=fff{% endif %}">
                             {% if user.profile.photo %}
                             <img src="{{ user.profile.photo.url }}" alt="{{ user.username }}" class="avatar">
@@ -152,8 +156,12 @@
                             </div>
                             {% if user.is_staff %}
                             <span class="badge staff">Staff</span>
+                            {% elif user.profile.rango == 'rewind' %}
+                            <span class="badge rewind-badge" style="background: linear-gradient(135deg, #a855f7 0%, #ffd700 100%); color: #010a13; font-weight: bold; box-shadow: 0 0 10px rgba(255,215,0,0.3);">Rewind</span>
+                            {% elif user.profile.rango == 'legado' %}
+                            <span class="badge legado-badge" style="background: linear-gradient(135deg, #94a3b8 0%, #cbd5e1 100%); color: #0f172a; font-weight: bold; box-shadow: 0 0 10px rgba(148,163,184,0.3);">Legado</span>
                             {% else %}
-                            <span class="badge vip">Miembro</span>
+                            <span class="badge vip">Invitado</span>
                             {% endif %}
                         </div>
                         {% empty %}
@@ -305,6 +313,13 @@
                     style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);">
                 </p>
                 <p id="modalProfileJoined" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;"></p>
+            </div>
+            <!-- Sección de Premios -->
+            <div class="profile-awards" style="margin-top: 20px; text-align: left; background: rgba(255, 215, 0, 0.05); border: 1px solid rgba(255, 215, 0, 0.15); padding: 15px; border-radius: 15px;">
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 0.85rem; color: #ffd700; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 1px solid rgba(255, 215, 0, 0.2); padding-bottom: 8px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                    🏆 Premios Ganados
+                </h3>
+                <div id="modalProfileAwardsList" style="display: flex; flex-direction: column; gap: 8px; max-height: 120px; overflow-y: auto; padding-right: 5px;"></div>
             </div>
         </div>
     </div>

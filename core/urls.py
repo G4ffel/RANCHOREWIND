@@ -24,4 +24,9 @@ urlpatterns = [
     path('login/', views.login_view, name='login'),
     path('register/', views.register_view, name='register'),
     path('logout/', views.logout_view, name='logout'),
+    path('perfil/api/premios/', views.user_awards_api, name='user_awards_api'),
+    path('ranking/', views.ranking, name='ranking'),
+    path('admin-panel/', views.admin_panel, name='admin_panel'),
+    path('admin-panel/api/user/edit/', views.edit_user_api, name='edit_user_api'),
 ]
+

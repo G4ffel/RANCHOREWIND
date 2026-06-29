@@ -49,10 +49,55 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('modalProfileName').textContent = data.fullname || data.username;
         document.getElementById('modalProfileNickname').textContent = `@${data.username}`;
         document.getElementById('modalProfileRole').textContent = data.role;
-        document.getElementById('modalProfileJoined').textContent = `Miembro desde: ${data.joined}`;
+        document.getElementById('modalProfileJoined').textContent = `Integración: ${data.joined}`;
+        
+        // Cargar Premios dinámicamente
+        const awardsList = document.getElementById('modalProfileAwardsList');
+        if (awardsList) {
+            awardsList.innerHTML = '<p style="color: var(--text-muted); font-size: 0.8rem; text-align: center; margin: 10px 0;">Cargando premios...</p>';
+            
+            fetch(`/perfil/api/premios/?username=${data.username}`)
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar premios');
+                    return response.json();
+                })
+                .then(resData => {
+                    awardsList.innerHTML = '';
+                    if (resData.awards && resData.awards.length > 0) {
+                        resData.awards.forEach(award => {
+                            const item = document.createElement('div');
+                            item.style = `
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                background: rgba(255, 255, 255, 0.03);
+                                padding: 8px 12px;
+                                border-radius: 8px;
+                                border: 1px solid rgba(255, 215, 0, 0.1);
+                                margin-bottom: 5px;
+                            `;
+                            item.innerHTML = `
+                                <div style="text-align: left;">
+                                    <p style="margin: 0; font-size: 0.85rem; font-weight: 700; color: #fff; text-shadow: 0 0 10px rgba(255,215,0,0.1);">${award.category_title}</p>
+                                    <p style="margin: 0; font-size: 0.75rem; color: var(--text-muted);">Con: ${award.nominee_name}</p>
+                                </div>
+                                <span style="font-size: 1.1rem; filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.4));">🏆</span>
+                            `;
+                            awardsList.appendChild(item);
+                        });
+                    } else {
+                        awardsList.innerHTML = '<p style="color: var(--text-muted); font-size: 0.8rem; text-align: center; margin: 10px 0;">Ningún premio ganado aún.</p>';
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    awardsList.innerHTML = '<p style="color: #ff4757; font-size: 0.8rem; text-align: center; margin: 10px 0;">Error al cargar premios</p>';
+                });
+        }
         
         userProfileModal.classList.add('active');
     };
+
 
     profileTriggers.forEach(trigger => {
         trigger.addEventListener('click', (e) => {

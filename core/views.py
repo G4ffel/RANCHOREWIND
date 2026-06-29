@@ -651,3 +651,105 @@ def marcar_leida(request):
         except Notification.DoesNotExist:
             return JsonResponse({'status': 'error', 'message': 'Notificación no encontrada'}, status=404)
     return JsonResponse({'status': 'error', 'message': 'Método no permitido'}, status=405)
+
+@login_required
+def user_awards_api(request):
+    username = request.GET.get('username')
+    if not username:
+        return JsonResponse({'error': 'Usuario no especificado'}, status=400)
+    
+    try:
+        user = User.objects.get(username=username)
+    except User.DoesNotExist:
+        return JsonResponse({'error': 'Usuario no encontrado'}, status=404)
+        
+    notifications = Notification.objects.filter(user=user).order_by('-created_at')
+    
+    awards_data = []
+    for noti in notifications:
+        awards_data.append({
+            'category_title': noti.category.title,
+            'nominee_name': noti.nominee.name,
+            'date': noti.created_at.strftime('%d/%m/%Y')
+        })
+        
+    return JsonResponse({'awards': awards_data})
+
+@login_required
+def ranking(request):
+    # Obtener usuarios con la cuenta de notificaciones ganadas (premios)
+    users_ranking = list(User.objects.annotate(
+        awards_count=Count('notifications')
+    ).order_by('-awards_count', 'username'))
+    
+    # Calcular el porcentaje para la barra de progreso relativo al total de premios
+    total_awards = sum(u.awards_count for u in users_ranking)
+    for u in users_ranking:
+        if total_awards > 0:
+            u.awards_percentage = int((u.awards_count / total_awards) * 100)
+        else:
+            u.awards_percentage = 0
+    
+    # Separar los primeros 3 para el podio
+    podium = list(users_ranking[:3])
+    while len(podium) < 3:
+        podium.append(None)
+        
+    # Reordenar podio como [2º, 1º, 3º] para presentación horizontal clásica
+    podium_ordered = [podium[1], podium[0], podium[2]]
+    
+    # Resto de los usuarios
+    leaderboard = users_ranking[3:]
+    
+    return render(request, 'core/ranking.html', {
+        'podium': podium_ordered,
+        'leaderboard': leaderboard,
+        'full_ranking': users_ranking,
+    })
+
+@login_required
+def admin_panel(request):
+    if not (request.user.is_staff or request.user.is_superuser):
+        return redirect('inicio')
+    
+    users = User.objects.all().order_by('username')
+    return render(request, 'core/admin_panel.html', {'admin_users': users})
+
+@login_required
+def edit_user_api(request):
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({'error': 'No autorizado'}, status=403)
+    
+    if request.method == 'POST':
+        try:
+            user_id = request.POST.get('id')
+            user = User.objects.get(id=user_id)
+            
+            user.first_name = request.POST.get('first_name', '')
+            user.last_name = request.POST.get('last_name', '')
+            user.is_staff = request.POST.get('is_staff') == 'true'
+            user.save()
+            
+            # Campos del perfil
+            rango = request.POST.get('rango', 'invitado')
+            if rango in ['invitado', 'rewind', 'legado']:
+                user.profile.rango = rango
+                
+            ano_integracion = request.POST.get('ano_integracion', '2026')
+            user.profile.ano_integracion = ano_integracion
+                
+            photo_file = request.FILES.get('photo')
+            if photo_file:
+                user.profile.photo = photo_file
+                
+            user.profile.save()
+            return JsonResponse({'status': 'ok'})
+        except User.DoesNotExist:
+            return JsonResponse({'error': 'Usuario no encontrado.'}, status=404)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+            
+    return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+
+

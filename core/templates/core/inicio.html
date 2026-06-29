@@ -32,6 +32,10 @@
             <li><a href="{% url 'rewind' %}">Rewind V</a></li>
             <li><a href="{% url 'integrantes' %}">Integrantes</a></li>
             <li><a href="{% url 'votaciones' %}">Votaciones</a></li>
+            <li><a href="{% url 'ranking' %}">Ranking</a></li>
+            {% if user.is_staff %}
+            <li><a href="{% url 'admin_panel' %}">Panel</a></li>
+            {% endif %}
         </ul>
         <div class="nav-user">
             <!-- CAMPANITA Y MENÚ DE NOTIFICACIONES -->
@@ -63,16 +67,16 @@
             <img src="{{ user.profile.photo.url }}" alt="Usuario" class="user-avatar clickable-profile" 
                  data-username="{{ user.username }}" 
                  data-fullname="{{ user.get_full_name }}" 
-                 data-role="{% if user.is_staff %}Staff{% else %}Miembro{% endif %}"
-                 data-joined="{{ user.date_joined|date:'F Y' }}"
+                 data-role="{% if user.is_staff %}Staff{% elif user.profile.rango == 'rewind' %}Rewind{% elif user.profile.rango == 'legado' %}Legado{% else %}Invitado{% endif %}"
+                 data-joined="{{ user.profile.ano_integracion }}"
                  data-photo="{{ user.profile.photo.url }}"
                  style="cursor: pointer; object-fit: cover;">
             {% else %}
             <img src="https://ui-avatars.com/api/?name={{ user.first_name }}+{{ user.last_name }}&background=a855f7&color=fff" alt="Usuario" class="user-avatar clickable-profile" 
                  data-username="{{ user.username }}" 
                  data-fullname="{{ user.get_full_name }}" 
-                 data-role="{% if user.is_staff %}Staff{% else %}Miembro{% endif %}"
-                 data-joined="{{ user.date_joined|date:'F Y' }}"
+                 data-role="{% if user.is_staff %}Staff{% elif user.profile.rango == 'rewind' %}Rewind{% elif user.profile.rango == 'legado' %}Legado{% else %}Invitado{% endif %}"
+                 data-joined="{{ user.profile.ano_integracion }}"
                  data-photo="https://ui-avatars.com/api/?name={{ user.first_name }}+{{ user.last_name }}&background=a855f7&color=fff"
                  style="cursor: pointer; object-fit: cover;">
             {% endif %}
@@ -97,10 +101,9 @@
                 <div class="voting-header-content"
                     style="max-width: 800px; display: flex; flex-direction: column; align-items: center; z-index: 2; position: relative;">
                     <span class="hero-badge" style="margin-bottom: 20px;">Próximamente</span>
-                    <h1 class="hero-title" style="margin-bottom: 10px; font-size: 5rem;">RANCHO <span
-                            style="color: var(--accent-1);">REWIND</span></h1>
+                    <h1 class="hero-title" style="margin-bottom: 10px; font-size: 5rem;">RANCHO <span>REWIND</span></h1>
                     <p class="hero-subtitle"
-                        style="margin-bottom: 40px; color: #ffd700; font-family: 'Outfit', sans-serif; font-size: 1.5rem; letter-spacing: 2px; text-transform: uppercase;">
+                        style="margin-bottom: 40px; color: var(--accent-3); font-family: 'Outfit', sans-serif; font-size: 1.5rem; letter-spacing: 2px; text-transform: uppercase;">
                         preparando un video mas increible do mundo</p>
 
                     <div class="countdown-container glass-panel" id="countdown" style="justify-content: center;">
@@ -200,6 +203,29 @@
                 </div>
             </section>
     </main>
+
+    <!-- Modal de Perfil de Usuario -->
+    <div class="modal-overlay" id="userProfileModal">
+        <div class="modal-content glass-panel" style="max-width: 400px; text-align: center;">
+            <button class="close-modal" id="closeProfileModal">&times;</button>
+            <div class="profile-header" style="margin-top: 20px;">
+                <img id="modalProfilePhoto" src="" alt="Foto" style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--accent-1); object-fit: cover; margin-bottom: 20px;">
+                <h2 id="modalProfileName" class="modal-title" style="margin-bottom: 5px;">Nombre</h2>
+                <p id="modalProfileNickname" style="color: var(--accent-1); font-weight: 700; margin-bottom: 15px;">@nickname</p>
+            </div>
+            <div class="profile-details" style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px; margin-top: 20px;">
+                <p id="modalProfileRole" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);"></p>
+                <p id="modalProfileJoined" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;"></p>
+            </div>
+            <!-- Sección de Premios -->
+            <div class="profile-awards" style="margin-top: 20px; text-align: left; background: rgba(255, 215, 0, 0.05); border: 1px solid rgba(255, 215, 0, 0.15); padding: 15px; border-radius: 15px;">
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 0.85rem; color: #ffd700; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 1px solid rgba(255, 215, 0, 0.2); padding-bottom: 8px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                    🏆 Premios Ganados
+                </h3>
+                <div id="modalProfileAwardsList" style="display: flex; flex-direction: column; gap: 8px; max-height: 120px; overflow-y: auto; padding-right: 5px;"></div>
+            </div>
+        </div>
+    </div>
 
     <footer class="main-footer">
         <p>&copy; 2026 RANCHOREWIND V. Todos los derechos reservados.</p>

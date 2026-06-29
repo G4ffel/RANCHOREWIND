@@ -4,8 +4,15 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 
 class Profile(models.Model):
+    ROLE_CHOICES = [
+        ('invitado', 'Invitado'),
+        ('rewind', 'Rewind'),
+        ('legado', 'Legado'),
+    ]
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
     photo = models.ImageField(upload_to='profile_pics/', blank=True, null=True, verbose_name="Foto de Perfil")
+    rango = models.CharField(max_length=20, choices=ROLE_CHOICES, default='invitado', verbose_name="Rango")
+    ano_integracion = models.CharField(max_length=4, default="2026", verbose_name="Año de Integración")
 
     def __str__(self):
         return f"Perfil de {self.user.username}"

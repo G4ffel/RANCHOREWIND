@@ -1,0 +1,237 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RANCHOREWIND V - Ranking</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/ranking.css' %}">
+</head>
+
+<body class="page-ranking">
+    <!-- Efecto de fondo animado -->
+    <div class="background-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Barra de Navegación Principal -->
+    <nav class="main-nav glass-panel">
+        <div class="nav-brand">
+            <span class="brand-text">RANCHOREWIND</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{% url 'inicio' %}">Home</a></li>
+            <li><a href="{% url 'rewind' %}">Rewind V</a></li>
+            <li><a href="{% url 'integrantes' %}">Integrantes</a></li>
+            <li><a href="{% url 'votaciones' %}">Votaciones</a></li>
+            <li><a href="{% url 'ranking' %}" class="active">Ranking</a></li>
+            {% if user.is_staff %}
+            <li><a href="{% url 'admin_panel' %}">Panel</a></li>
+            {% endif %}
+        </ul>
+        <div class="nav-user">
+            <!-- CAMPANITA Y MENÚ DE NOTIFICACIONES -->
+            <div class="notification-container" style="position: relative; margin-right: 20px;">
+                <div class="notification-bell" id="awardBell" style="cursor: pointer; position: relative;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span id="bellBadge"
+                        style="position: absolute; top: -5px; right: -5px; background: #ff4757; color: white; font-size: 10px; padding: 2px 5px; border-radius: 10px; display: none; font-weight: bold; border: 2px solid #1a1a2e;">0</span>
+                </div>
+
+                <!-- Menú Desplegable -->
+                <div id="notificationMenu" class="glass-panel"
+                    style="display: none; position: absolute; top: 40px; right: 0; width: 300px; max-height: 400px; overflow-y: auto; z-index: 1000; border: 1px solid rgba(200, 155, 60, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.5); padding: 15px;">
+                    <h4
+                        style="color: #ffd700; margin-bottom: 15px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                        Premios Recientes</h4>
+                    <div id="notificationList">
+                        <p style="color: rgba(255,255,255,0.5); font-size: 0.8rem; text-align: center; padding: 20px;">
+                            No tienes notificaciones nuevas</p>
+                    </div>
+                </div>
+            </div>
+
+            {% if user.profile.photo %}
+            <img src="{{ user.profile.photo.url }}" alt="Usuario" class="user-avatar clickable-profile" 
+                 data-username="{{ user.username }}" 
+                 data-fullname="{{ user.get_full_name }}" 
+                 data-role="{% if user.is_staff %}Staff{% elif user.profile.rango == 'rewind' %}Rewind{% elif user.profile.rango == 'legado' %}Legado{% else %}Invitado{% endif %}"
+                 data-joined="{{ user.profile.ano_integracion }}"
+                 data-photo="{{ user.profile.photo.url }}"
+                 style="cursor: pointer; object-fit: cover;">
+            {% else %}
+            <img src="https://ui-avatars.com/api/?name={{ user.first_name }}+{{ user.last_name }}&background=a855f7&color=fff" alt="Usuario" class="user-avatar clickable-profile" 
+                 data-username="{{ user.username }}" 
+                 data-fullname="{{ user.get_full_name }}" 
+                 data-role="{% if user.is_staff %}Staff{% elif user.profile.rango == 'rewind' %}Rewind{% elif user.profile.rango == 'legado' %}Legado{% else %}Invitado{% endif %}"
+                 data-joined="{{ user.profile.ano_integracion }}"
+                 data-photo="https://ui-avatars.com/api/?name={{ user.first_name }}+{{ user.last_name }}&background=a855f7&color=fff"
+                 style="cursor: pointer; object-fit: cover;">
+            {% endif %}
+            <div class="user-info-nav">
+                <span class="user-name">{{ user.username }}</span>
+            </div>
+            <a href="{% url 'logout' %}" class="logout-btn" aria-label="Cerrar sesión" style="display: flex; align-items: center; justify-content: center; color: inherit; text-decoration: none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Encabezado de la Sección -->
+        <header class="voting-main-header">
+            <div class="voting-header-inner">
+                <div class="voting-header-content">
+                    <h1 class="voting-main-title">Salón de la<br><span style="color: var(--accent-1);">Fama</span></h1>
+                    <h3 class="voting-main-subtitle">Rancho Rewind V</h3>
+                    <p class="voting-main-desc">
+                        Los integrantes con más premios de Rancho Rewind V. ¡Descubre quiénes lideran las tablas y coronan el Salón de la Fama de esta edición!
+                    </p>
+                </div>
+                <div class="voting-header-image">
+                    <img src="{% static 'core/img/ranking.png' %}" alt="Salón de la Fama" style="border: none;">
+                </div>
+            </div>
+        </header>
+
+        <!-- PODIO (Top 3) -->
+        <div class="podium-container">
+            {% for user in podium %}
+                {% if user %}
+                    <div class="podium-step {% if forloop.counter == 1 %}second{% elif forloop.counter == 2 %}first{% else %}third{% endif %}">
+                        <div class="podium-avatar-wrapper clickable-profile"
+                             data-username="{{ user.username }}" 
+                             data-fullname="{{ user.get_full_name }}" 
+                             data-role="{% if user.is_staff %}Staff{% elif user.profile.rango == 'rewind' %}Rewind{% elif user.profile.rango == 'legado' %}Legado{% else %}Invitado{% endif %}"
+                             data-joined="{{ user.profile.ano_integracion }}"
+                             data-photo="{% if user.profile.photo %}{{ user.profile.photo.url }}{% else %}https://ui-avatars.com/api/?name={{ user.first_name }}+{{ user.last_name }}&background=a855f7&color=fff{% endif %}"
+                             style="cursor: pointer;">
+                            <img class="podium-avatar" src="{% if user.profile.photo %}{{ user.profile.photo.url }}{% else %}https://ui-avatars.com/api/?name={{ user.first_name }}+{{ user.last_name }}&background=a855f7&color=fff{% endif %}" alt="{{ user.username }}">
+                            <span class="podium-badge">{% if forloop.counter == 1 %}2{% elif forloop.counter == 2 %}1{% else %}3{% endif %}</span>
+                        </div>
+                        <div class="podium-stand">
+                            <h3 class="podium-name">{{ user.username }}</h3>
+                            <p class="podium-role">{% if user.is_staff %}Staff{% elif user.profile.rango == 'rewind' %}Rewind{% elif user.profile.rango == 'legado' %}Legado{% else %}Invitado{% endif %}</p>
+                            <span class="podium-awards-count">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; color: #ffd700;"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"></path><path d="M12 2a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6 6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z"></path></svg>
+                                {{ user.awards_count }}
+                            </span>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="podium-step {% if forloop.counter == 1 %}second{% elif forloop.counter == 2 %}first{% else %}third{% endif %}">
+                        <div class="podium-stand podium-empty-stand">
+                            <span>Sin Clasificar</span>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- TABLA COMPLETA / LEADERBOARD (Desde 4º lugar) -->
+        <section class="leaderboard-section">
+            <div class="leaderboard-container glass-panel">
+                <h2 class="leaderboard-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #ffd700;"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                    Tabla de Clasificación
+                </h2>
+                <div class="leaderboard-table-wrapper">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Puesto</th>
+                                <th>Integrante</th>
+                                <th>Premios Ganados</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for u in full_ranking %}
+                            <tr class="leaderboard-row clickable-profile"
+                                data-username="{{ u.username }}"
+                                data-fullname="{{ u.get_full_name }}"
+                                data-role="{% if u.is_staff %}Staff{% elif u.profile.rango == 'rewind' %}Rewind{% elif u.profile.rango == 'legado' %}Legado{% else %}Invitado{% endif %}"
+                                data-joined="{{ u.profile.ano_integracion }}"
+                                data-photo="{% if u.profile.photo %}{{ u.profile.photo.url }}{% else %}https://ui-avatars.com/api/?name={{ u.first_name }}+{{ u.last_name }}&background=a855f7&color=fff{% endif %}">
+                                <td class="leaderboard-position">#{{ forloop.counter }}</td>
+                                <td>
+                                    <div class="leaderboard-user">
+                                        <img class="leaderboard-avatar" src="{% if u.profile.photo %}{{ u.profile.photo.url }}{% else %}https://ui-avatars.com/api/?name={{ u.first_name }}+{{ u.last_name }}&background=a855f7&color=fff{% endif %}" alt="{{ u.username }}">
+                                        <div>
+                                            <h4 class="leaderboard-name">{{ u.username }}</h4>
+                                            <p class="leaderboard-role">{% if u.is_staff %}Staff{% elif u.profile.rango == 'rewind' %}Rewind{% elif u.profile.rango == 'legado' %}Legado{% else %}Invitado{% endif %}</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="leaderboard-awards-wrapper">
+                                        <div class="awards-bar-container">
+                                            <div class="awards-bar-fill" style="width: {{ u.awards_percentage }}%;"></div>
+                                        </div>
+                                        <span class="leaderboard-awards-count">
+                                            🏆 {{ u.awards_count }}
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 40px;">
+                                    No hay integrantes registrados.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Perfil de Usuario -->
+    <div class="modal-overlay" id="userProfileModal">
+        <div class="modal-content glass-panel" style="max-width: 400px; text-align: center;">
+            <button class="close-modal" id="closeProfileModal">&times;</button>
+            <div class="profile-header" style="margin-top: 20px;">
+                <img id="modalProfilePhoto" src="" alt="Foto" style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--accent-1); object-fit: cover; margin-bottom: 20px;">
+                <h2 id="modalProfileName" class="modal-title" style="margin-bottom: 5px;">Nombre</h2>
+                <p id="modalProfileNickname" style="color: var(--accent-1); font-weight: 700; margin-bottom: 15px;">@nickname</p>
+            </div>
+            <div class="profile-details" style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px; margin-top: 20px;">
+                <p id="modalProfileRole" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);"></p>
+                <p id="modalProfileJoined" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;"></p>
+            </div>
+            <!-- Sección de Premios -->
+            <div class="profile-awards" style="margin-top: 20px; text-align: left; background: rgba(255, 215, 0, 0.05); border: 1px solid rgba(255, 215, 0, 0.15); padding: 15px; border-radius: 15px;">
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 0.85rem; color: #ffd700; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 1px solid rgba(255, 215, 0, 0.2); padding-bottom: 8px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                    🏆 Premios Ganados
+                </h3>
+                <div id="modalProfileAwardsList" style="display: flex; flex-direction: column; gap: 8px; max-height: 120px; overflow-y: auto; padding-right: 5px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 RANCHOREWIND V. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="{% static 'core/js/script.js' %}"></script>
+</body>
+
+</html>

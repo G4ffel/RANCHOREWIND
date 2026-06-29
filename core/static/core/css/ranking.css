@@ -1,0 +1,396 @@
+/* ==========================================================================
+   ESTILOS DE LA PÁGINA DE RANKING (RANCHOREWIND V)
+   ========================================================================== */
+
+/* --- Contenedor del Podio --- */
+.podium-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 25px;
+    margin: 40px auto 60px;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.podium-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 220px;
+    position: relative;
+    text-align: center;
+}
+
+/* Reordenamiento horizontal para mostrar: [2º, 1º, 3º] */
+.podium-step.second {
+    order: 1;
+}
+
+.podium-step.first {
+    order: 2;
+    z-index: 10;
+}
+
+.podium-step.third {
+    order: 3;
+}
+
+/* --- Avatares en el Podio --- */
+.podium-avatar-wrapper {
+    position: relative;
+    margin-bottom: -15px;
+    z-index: 5;
+}
+
+.podium-avatar {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3.5px solid;
+    background: var(--bg-color);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.podium-step.first .podium-avatar {
+    width: 110px;
+    height: 110px;
+    border-color: #ffd700;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.35);
+}
+
+.podium-step.second .podium-avatar {
+    width: 90px;
+    height: 90px;
+    border-color: #c0c0c0;
+    box-shadow: 0 0 20px rgba(192, 192, 192, 0.25);
+}
+
+.podium-step.third .podium-avatar {
+    width: 85px;
+    height: 85px;
+    border-color: #cd7f32;
+    box-shadow: 0 0 20px rgba(205, 127, 50, 0.25);
+}
+
+.podium-avatar:hover {
+    transform: scale(1.08) translateY(-5px);
+}
+
+/* Insignias de Lugar (1, 2, 3) */
+.podium-badge {
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.9rem;
+    color: #0d0611;
+    border: 2px solid #fff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.podium-step.first .podium-badge {
+    background: linear-gradient(135deg, #ffe066 0%, #ffd700 100%);
+    box-shadow: 0 0 12px #ffd700;
+}
+
+.podium-step.second .podium-badge {
+    background: linear-gradient(135deg, #e0e0e0 0%, #b0b0b0 100%);
+    box-shadow: 0 0 10px #c0c0c0;
+}
+
+.podium-step.third .podium-badge {
+    background: linear-gradient(135deg, #e59866 0%, #cd7f32 100%);
+    box-shadow: 0 0 10px #cd7f32;
+}
+
+/* --- Columnas/Pedestales --- */
+.podium-stand {
+    width: 100%;
+    border-radius: 15px 15px 10px 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px 15px 25px;
+    box-shadow: var(--glass-shadow);
+    transition: all 0.3s ease;
+}
+
+.podium-step.first .podium-stand {
+    height: 190px;
+    background: linear-gradient(to top, rgba(255, 215, 0, 0.08) 0%, rgba(255, 215, 0, 0.02) 100%);
+    border-color: rgba(255, 215, 0, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(255, 215, 0, 0.05);
+}
+
+.podium-step.second .podium-stand {
+    height: 150px;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.podium-step.third .podium-stand {
+    height: 120px;
+    background: linear-gradient(to top, rgba(205, 127, 50, 0.04) 0%, rgba(205, 127, 50, 0.01) 100%);
+    border-color: rgba(205, 127, 50, 0.15);
+}
+
+/* Info del Usuario en el Podio */
+.podium-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #fff;
+    margin: 0 0 4px 0;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.podium-step.first .podium-name {
+    font-size: 1.2rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+.podium-role {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin: 0 0 15px 0;
+}
+
+.podium-awards-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: #ffd700;
+    transition: 0.3s;
+}
+
+.podium-step.first .podium-awards-count {
+    background: rgba(255, 215, 0, 0.12);
+    border-color: rgba(255, 215, 0, 0.25);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+}
+
+.podium-stand:hover .podium-awards-count {
+    transform: translateY(-2px);
+}
+
+.podium-awards-count svg {
+    animation: floatTrofeo 2.5s infinite ease-in-out;
+}
+
+@keyframes floatTrofeo {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-4px) rotate(4deg); }
+}
+
+/* Vacío (Por si hay menos de 3 usuarios) */
+.podium-empty-stand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.15);
+    font-size: 0.85rem;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* --- Leaderboard (Tabla) --- */
+.leaderboard-section {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+}
+
+.leaderboard-container {
+    padding: 30px;
+    border-radius: 18px;
+}
+
+.leaderboard-container.glass-panel:hover {
+    transform: none;
+}
+
+.leaderboard-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.leaderboard-table-wrapper {
+    overflow-x: auto;
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.leaderboard-table th {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.leaderboard-row {
+    transition: background 0.3s ease;
+    cursor: pointer;
+}
+
+.leaderboard-row:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.leaderboard-row td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    vertical-align: middle;
+}
+
+/* Posición */
+.leaderboard-position {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    width: 80px;
+}
+
+/* Usuario */
+.leaderboard-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.leaderboard-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(168, 85, 247, 0.4);
+    transition: border-color 0.2s ease;
+}
+
+.leaderboard-row:hover .leaderboard-avatar {
+    border-color: var(--accent-1);
+}
+
+.leaderboard-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #fff;
+    margin: 0;
+}
+
+.leaderboard-role {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 2px 0 0 0;
+}
+
+/* Premios / Trofeos */
+.leaderboard-awards-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.awards-bar-container {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    height: 12px;
+    width: 100%;
+    max-width: 250px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.awards-bar-fill {
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--accent-1) 0%, #ffd700 100%);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    transition: width 0.6s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+.leaderboard-awards-count {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: #ffd700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* --- Ajustes Móvil (Responsive) --- */
+@media (max-width: 768px) {
+    .podium-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 35px;
+        margin-top: 20px;
+    }
+    
+    .podium-step {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    /* En móvil se muestran en orden natural: 1º, 2º, 3º de arriba a abajo */
+    .podium-step.first {
+        order: 1;
+    }
+    .podium-step.second {
+        order: 2;
+    }
+    .podium-step.third {
+        order: 3;
+    }
+    
+    .podium-stand {
+        height: auto !important;
+        padding-top: 30px;
+    }
+}
