@@ -46,7 +46,7 @@
     left: 15px;
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(5px);
-    color: #a855f7;
+    color: var(--accent-1);
     font-family: 'Montserrat', sans-serif;
     font-weight: 900;
     font-size: 1.2rem;

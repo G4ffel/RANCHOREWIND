@@ -7,9 +7,9 @@
     --bg-color: #07080e;          /* Fondo oscuro profundo */
     --text-main: #ffffff;
     --text-muted: #9fa2c4;        /* Texto secundario azul-grisáceo claro */
-    --accent-1: #f5007a;          /* Magenta Vivo Neón (10% más suave) */
-    --accent-2: #00e5ff;          /* Cyan/Celeste Neón (10% más suave) */
-    --accent-3: #efa400;          /* Naranja Dorado Brillante (10% más suave) */
+    --accent-1: #ffd700;          /* Amarillo Dorado Brillante */
+    --accent-2: #00e5ff;          /* Cyan/Celeste Neón */
+    --accent-3: #f5007a;          /* Magenta Vivo Neón */
     --glass-bg: rgba(15, 16, 28, 0.7);
     --glass-border: rgba(255, 255, 255, 0.05);
     --glass-shadow: 0 15px 45px rgba(0, 0, 0, 0.8);
@@ -25,7 +25,7 @@
                 url('../img/gtavi-bg.jpg') !important;
     background-size: cover !important;
     background-position: center 30% !important;
-    border-bottom: 2px solid #f5007a !important;
+    border-bottom: 2px solid #ffd700 !important;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6) !important;
 }
 
@@ -48,12 +48,12 @@
 }
 
 .page-inicio .background-animation .orb-2 {
-    background: #f5007a !important; /* Magenta */
+    background: #ffd700 !important; /* Magenta -> Amarillo */
     opacity: 0.25 !important;
 }
 
 .page-inicio .background-animation .orb-3 {
-    background: #efa400 !important; /* Naranja */
+    background: #ffd700 !important; /* Amarillo */
     opacity: 0.20 !important;
 }
 
@@ -98,26 +98,25 @@
     margin-top: 50px;
 }
 
-/* Badge de Próximamente */
 .hero-badge {
     display: inline-block;
     padding: 8px 20px;
-    background: #f5007a;
+    background: #ffd700;
     border: none;
     border-radius: 30px;
-    color: #ffffff;
+    color: #0b0c12;
     font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
     margin-bottom: 25px;
     backdrop-filter: blur(5px);
-    box-shadow: 0 4px 15px rgba(245, 0, 122, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
     transition: all 0.3s ease;
 }
 
 .hero-badge:hover {
-    box-shadow: 0 6px 20px rgba(245, 0, 122, 0.4);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
     filter: brightness(1.1);
 }
 
@@ -134,20 +133,19 @@
     filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.8));
 }
 
-/* Gradiente triple suavizado un 10% en brillo */
 .hero-title span {
-    background: linear-gradient(135deg, #00e5ff 0%, #f5007a 55%, #efa400 100%) !important;
+    background: linear-gradient(135deg, #fffa80 0%, var(--accent-1) 100%) !important;
     -webkit-background-clip: text !important;
     background-clip: text !important;
     color: transparent !important;
     display: inline-block;
-    filter: drop-shadow(0 0 10px rgba(245, 0, 122, 0.55)) !important;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.45)) !important;
 }
 
 /* Subtítulo */
 .hero-subtitle {
     font-size: 1.2rem;
-    color: #efa400;
+    color: #ffd700;
     margin-bottom: 50px;
     max-width: 700px;
     margin-left: auto;
@@ -181,7 +179,7 @@
     font-weight: 900;
     color: #fff;
     line-height: 1;
-    text-shadow: 0 0 25px rgba(245, 0, 122, 0.35);
+    text-shadow: 0 0 25px rgba(255, 215, 0, 0.35);
 }
 
 .countdown-item .label {
@@ -207,21 +205,21 @@
     flex-direction: column;
     cursor: pointer;
     background: #0f101b;
-    border: 1px solid rgba(245, 0, 122, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.15);
     border-radius: 12px;
     transition: all 0.3s ease;
 }
 
 .news-card:hover {
-    border-color: #f5007a;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 0, 122, 0.2);
+    border-color: #ffd700;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 215, 0, 0.2);
 }
 
 .news-image {
     height: 220px;
     background-size: cover;
     background-position: center;
-    border-bottom: 1px solid rgba(245, 0, 122, 0.15);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.15);
     transition: transform 0.5s ease;
 }
 
@@ -261,7 +259,7 @@
 }
 
 .read-more {
-    color: #f5007a;
+    color: #ffd700;
     text-decoration: none;
     font-weight: 700;
     font-size: 0.95rem;
@@ -273,5 +271,5 @@
 }
 
 .read-more:hover {
-    color: #efa400 !important;    /* Naranja Dorado */
+    color: #ffd700 !important;    /* Amarillo Dorado */
 }

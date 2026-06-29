@@ -21,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 
                 if (editionVideoIframe && videoId) {
-                    const currentOrigin = window.location.origin;
                     editionVideoIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&rel=0&start=${startSeconds}&enablejsapi=1`;
                 }
 

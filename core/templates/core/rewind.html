@@ -157,7 +157,7 @@
                             {% if user.is_staff %}
                             <span class="badge staff">Staff</span>
                             {% elif user.profile.rango == 'rewind' %}
-                            <span class="badge rewind-badge" style="background: linear-gradient(135deg, #a855f7 0%, #ffd700 100%); color: #010a13; font-weight: bold; box-shadow: 0 0 10px rgba(255,215,0,0.3);">Rewind</span>
+                            <span class="badge rewind-badge" style="background: linear-gradient(135deg, #fffa80 0%, var(--accent-1) 100%); color: #010a13; font-weight: bold; box-shadow: 0 0 10px rgba(255,215,0,0.3);">Rewind</span>
                             {% elif user.profile.rango == 'legado' %}
                             <span class="badge legado-badge" style="background: linear-gradient(135deg, #94a3b8 0%, #cbd5e1 100%); color: #0f172a; font-weight: bold; box-shadow: 0 0 10px rgba(148,163,184,0.3);">Legado</span>
                             {% else %}
