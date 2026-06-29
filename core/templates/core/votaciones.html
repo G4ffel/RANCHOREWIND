@@ -145,11 +145,21 @@
                 <div class="category-header-bar glass-panel" style="background-image: url('{{ item.category.background_url|default:"https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" }}');">
                     <div class="category-bar-info">
                         <span class="category-subtitle">LOS PREMIOS RANCHO REWIND V</span>
-                        <h2 class="category-title">Premio «{{ item.category.title }}»</h2>
+                        <div style="display: flex; align-items: center; flex-wrap: wrap;">
+                            <h2 class="category-title" style="margin: 0;">Premio «{{ item.category.title }}»</h2>
+                            {% if not item.category.is_active %}
+                            <span class="closed-badge" style="background: #ff4655; color: #fff; font-size: 0.65rem; padding: 4px 10px; border-radius: 4px; font-weight: bold; margin-left: 15px; font-family: 'Montserrat', sans-serif; letter-spacing: 1px; display: inline-block;">CERRADA</span>
+                            {% endif %}
+                        </div>
                         {% if user.is_staff or user.is_superuser %}
                         <div style="display: flex; gap: 8px; margin-top: 10px;">
                             <button class="btn-lol-gold-sm edit-category-btn" data-id="{{ item.category.id }}" data-title="{{ item.category.title }}" data-description="{{ item.category.description|default:"" }}" style="padding: 4px 10px; font-size: 0.65rem;">EDITAR</button>
                             <button class="btn-lol-red-sm delete-category-btn" data-id="{{ item.category.id }}" style="padding: 4px 10px; font-size: 0.65rem;">ELIMINAR</button>
+                            {% if item.category.is_active %}
+                            <button class="btn-lol-gold-sm toggle-category-btn" data-id="{{ item.category.id }}" data-active="true" style="padding: 4px 10px; font-size: 0.65rem; background: linear-gradient(135deg, #ff4655 0%, #d82e3c 100%); border-color: #ff858d; color: #fff; cursor: pointer;">CERRAR VOTACIÓN</button>
+                            {% else %}
+                            <button class="btn-lol-gold-sm toggle-category-btn" data-id="{{ item.category.id }}" data-active="false" style="padding: 4px 10px; font-size: 0.65rem; background: linear-gradient(135deg, #1f8e5c 0%, #136a43 100%); border-color: #38ef7d; color: #fff; cursor: pointer;">ABRIR VOTACIÓN</button>
+                            {% endif %}
                         </div>
                         {% endif %}
                     </div>
@@ -161,6 +171,12 @@
                 </div>
                 
                 <div class="category-content">
+                    {% if not item.category.is_active and votaciones_activas %}
+                    <div style="background: rgba(255, 70, 85, 0.05); border: 1px solid #ff4655; color: #ff4655; padding: 15px; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; border-radius: 8px;">
+                        ⚠️ La votación para esta categoría ha finalizado.
+                    </div>
+                    {% endif %}
+
                     {% if item.has_voted %}
                         <!-- INTERFAZ DESPUÉS DE VOTAR -->
                         <div class="voted-confirmation">
@@ -214,8 +230,8 @@
                         <div class="category-desc-panel"><p>{{ item.category.description|default:"Selecciona a tu favorito para esta categoría. Haz clic en la imagen para ver el clip." }}</p></div>
                         <div class="nominees-grid">
                             {% for nominee in item.category.nominees.all %}
-                            <div class="nominee-card" data-video="{{ nominee.video_url|default:"/static/core/vid/polanco-clip.mp4" }}">
-                                <div class="nominee-poster btn-preview-clip" style="background-image: url('{{ nominee.image_url }}'); background-color: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; position: relative;">
+                            <div class="nominee-card">
+                                <div class="nominee-poster btn-preview-clip" data-video="{{ nominee.video_url|default:"/static/core/vid/polanco-clip.mp4" }}" style="background-image: url('{{ nominee.image_url }}'); background-color: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; position: relative;">
                                     {% if not nominee.image_url %}
                                         <span style="font-size: 5rem; color: rgba(200, 155, 60, 0.2); font-family: 'Montserrat', sans-serif; font-weight: 900;">?</span>
                                     {% endif %}
@@ -234,7 +250,7 @@
                                 <form action="{% url 'emitir_voto' %}" method="POST" class="vote-form">
                                     {% csrf_token %}
                                     <input type="hidden" name="nominee_id" value="{{ nominee.id }}">
-                                    {% if votaciones_activas %}
+                                    {% if votaciones_activas and item.category.is_active %}
                                     <button type="submit" class="vote-btn">VOTAR</button>
                                     {% else %}
                                     <button type="button" class="vote-btn" disabled style="opacity: 0.5; cursor: not-allowed; border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3);">CERRADO</button>

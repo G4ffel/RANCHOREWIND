@@ -89,6 +89,9 @@ def emitir_voto(request):
         nominee_id = request.POST.get('nominee_id')
         nominee = Nominee.objects.get(id=nominee_id)
         
+        if not nominee.category.is_active:
+            return redirect('votaciones')
+        
         # Crear el voto (unique_together se encarga de que no haya duplicados)
         Vote.objects.get_or_create(
             user=request.user,
@@ -575,6 +578,37 @@ def toggle_votaciones_api(request):
                         )
 
             return JsonResponse({'status': 'ok', 'active': new_value == 'true'})
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+    return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+@login_required
+def toggle_category_votaciones_api(request):
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({'error': 'No autorizado'}, status=403)
+    if request.method == 'POST':
+        try:
+            category_id = request.POST.get('category_id')
+            category = Category.objects.get(id=category_id)
+            category.is_active = not category.is_active
+            category.save()
+            
+            if not category.is_active:
+                winner = Nominee.objects.filter(category=category).annotate(
+                    vote_count=Count('vote')
+                ).order_by('-vote_count').first()
+                
+                if winner and winner.user:
+                    Notification.objects.get_or_create(
+                        user=winner.user,
+                        category=category,
+                        nominee=winner,
+                        defaults={'is_read': False}
+                    )
+            
+            return JsonResponse({'status': 'ok', 'active': category.is_active})
+        except Category.DoesNotExist:
+            return JsonResponse({'error': 'Categoría no encontrada.'}, status=404)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
     return JsonResponse({'error': 'Método no permitido'}, status=405)

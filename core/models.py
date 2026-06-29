@@ -42,6 +42,7 @@ class Category(models.Model):
     title = models.CharField(max_length=200, verbose_name="Título")
     description = models.TextField(blank=True, verbose_name="Descripción")
     background_url = models.URLField(max_length=500, blank=True, null=True, verbose_name="URL Fondo")
+    is_active = models.BooleanField(default=True, verbose_name="¿Activa para votación?")
 
     def __str__(self):
         return self.title

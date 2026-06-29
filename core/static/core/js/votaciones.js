@@ -158,6 +158,40 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const toggleCategoryBtns = document.querySelectorAll('.toggle-category-btn');
+    toggleCategoryBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const catId = btn.getAttribute('data-id');
+            const isActive = btn.getAttribute('data-active') === 'true';
+            const actionWord = isActive ? 'cerrar' : 'abrir';
+            if (confirm(`¿Estás seguro de que deseas ${actionWord} la votación de esta categoría?`)) {
+                const formData = new FormData();
+                formData.append('category_id', catId);
+                
+                fetch('/votaciones/api/category/toggle/', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': csrfToken
+                    }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'ok') {
+                        window.location.reload();
+                    } else {
+                        alert('Error: ' + (data.error || 'No se pudo cambiar el estado de la categoría.'));
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert('Error de conexión.');
+                });
+            }
+        });
+    });
+
     if (categoryForm) {
         categoryForm.addEventListener('submit', (e) => {
             e.preventDefault();

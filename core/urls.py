@@ -13,6 +13,7 @@ urlpatterns = [
     path('votaciones/api/category/add/', views.add_category_api, name='add_category_api'),
     path('votaciones/api/category/edit/', views.edit_category_api, name='edit_category_api'),
     path('votaciones/api/category/delete/', views.delete_category_api, name='delete_category_api'),
+    path('votaciones/api/category/toggle/', views.toggle_category_votaciones_api, name='toggle_category_votaciones_api'),
     path('votaciones/api/nominee/add/', views.add_nominee_api, name='add_nominee_api'),
     path('votaciones/api/nominee/edit/', views.edit_nominee_api, name='edit_nominee_api'),
     path('votaciones/api/nominee/delete/', views.delete_nominee_api, name='delete_nominee_api'),
