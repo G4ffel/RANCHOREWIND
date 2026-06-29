@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --------------------------------------------------------
     const countdownElement = document.getElementById('countdown');
     if (countdownElement) {
-        const eventDate = new Date('July 1, 2026 19:00:00').getTime();
+        const eventDate = new Date('December 4, 2026 19:00:00').getTime();
 
         const updateCountdown = () => {
             const now = new Date().getTime();

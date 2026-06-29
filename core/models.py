@@ -55,6 +55,7 @@ class Nominee(models.Model):
     name = models.CharField(max_length=200, verbose_name="Nombre/Opción")
     image_url = models.URLField(max_length=500, blank=True, null=True, verbose_name="URL Imagen")
     video_url = models.URLField(max_length=500, blank=True, null=True, verbose_name="URL Video/Clip")
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, blank=True, null=True, related_name='nominations', verbose_name="Usuario Asociado")
     
     def __str__(self):
         return f"{self.name} - {self.category.title}"
@@ -77,6 +78,20 @@ class Vote(models.Model):
     def __str__(self):
         return f"{self.user.username} votó por {self.nominee.name}"
 
+class Notification(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='notifications', verbose_name="Usuario")
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, verbose_name="Categoría")
+    nominee = models.ForeignKey(Nominee, on_delete=models.CASCADE, verbose_name="Nominado")
+    is_read = models.BooleanField(default=False, verbose_name="¿Leída?")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Notificación"
+        verbose_name_plural = "Notificaciones"
+
+    def __str__(self):
+        return f"Notificación para {self.user.username}: {self.category.title}"
+
 class Integrante(models.Model):
     name = models.CharField(max_length=100, verbose_name="Nombre")
     nickname = models.CharField(max_length=100, blank=True, null=True, verbose_name="Apodo")
@@ -96,3 +111,14 @@ class Integrante(models.Model):
     class Meta:
         verbose_name = "Integrante"
         verbose_name_plural = "Integrantes"
+
+class SystemSetting(models.Model):
+    key = models.CharField(max_length=100, unique=True, verbose_name="Clave")
+    value = models.CharField(max_length=255, verbose_name="Valor")
+
+    class Meta:
+        verbose_name = "Configuración del Sistema"
+        verbose_name_plural = "Configuraciones del Sistema"
+
+    def __str__(self):
+        return f"{self.key}: {self.value}"

@@ -28,6 +28,31 @@
         </ul>
         <div class="nav-user">
             {% if user.is_authenticated %}
+                <!-- CAMPANITA Y MENÚ DE NOTIFICACIONES -->
+                <div class="notification-container" style="position: relative; margin-right: 20px;">
+                    <div class="notification-bell" id="awardBell" style="cursor: pointer; position: relative;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span id="bellBadge"
+                            style="position: absolute; top: -5px; right: -5px; background: #ff4757; color: white; font-size: 10px; padding: 2px 5px; border-radius: 10px; display: none; font-weight: bold; border: 2px solid #1a1a2e;">0</span>
+                    </div>
+
+                    <!-- Menú Desplegable -->
+                    <div id="notificationMenu" class="glass-panel"
+                        style="display: none; position: absolute; top: 40px; right: 0; width: 300px; max-height: 400px; overflow-y: auto; z-index: 1000; border: 1px solid rgba(200, 155, 60, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.5); padding: 15px;">
+                        <h4
+                            style="color: #ffd700; margin-bottom: 15px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                            Premios Recientes</h4>
+                        <div id="notificationList">
+                            <p style="color: rgba(255,255,255,0.5); font-size: 0.8rem; text-align: center; padding: 20px;">
+                                No tienes notificaciones nuevas</p>
+                        </div>
+                    </div>
+                </div>
+
                 {% if user.profile.photo %}
                 <img src="{{ user.profile.photo.url }}" alt="Usuario" class="user-avatar clickable-profile" 
                      data-username="{{ user.username }}" 
@@ -94,12 +119,39 @@
 
     <main class="container">
         <div class="voting-accordion">
+            {% if not votaciones_activas %}
+            <div class="category-item voting-closed-banner" style="background: rgba(255, 70, 85, 0.05); border: 1px solid #ff4655; color: #ff4655; padding: 25px; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">
+                ⚠️ Las votaciones han finalizado. Ya no se admiten más votos.
+            </div>
+            {% endif %}
+
+            {% if user.is_staff or user.is_superuser %}
+            <div class="category-item admin-global-settings" style="background: rgba(200, 155, 60, 0.05); border: 1px solid #c89b3c; padding: 25px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;">
+                <div style="text-align: left;">
+                    <h4 style="color: #c89b3c; font-family: 'Montserrat', sans-serif; font-size: 0.95rem; margin: 0; letter-spacing: 1px;">CONFIGURACIÓN GLOBAL DE VOTACIONES</h4>
+                    <p style="color: #a09b8c; font-family: 'Outfit', sans-serif; font-size: 0.8rem; margin: 5px 0 0 0;">Cierra o abre las votaciones para todos los usuarios del sitio.</p>
+                </div>
+                <div>
+                    {% if votaciones_activas %}
+                    <button class="btn-lol-gold" id="toggleVotacionesBtn" data-active="true" style="background: linear-gradient(135deg, #ff4655 0%, #d82e3c 100%); border-color: #ff858d; color: #fff; padding: 12px 24px; font-size: 0.85rem;">CERRAR VOTACIONES</button>
+                    {% else %}
+                    <button class="btn-lol-gold" id="toggleVotacionesBtn" data-active="false" style="background: linear-gradient(135deg, #1f8e5c 0%, #136a43 100%); border-color: #38ef7d; color: #fff; padding: 12px 24px; font-size: 0.85rem;">ABRIR VOTACIONES</button>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
             {% for item in categories_data %}
             <div class="category-item {% if item.has_voted %}already-voted{% endif %}">
                 <div class="category-header-bar glass-panel" style="background-image: url('{{ item.category.background_url|default:"https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" }}');">
                     <div class="category-bar-info">
                         <span class="category-subtitle">LOS PREMIOS RANCHO REWIND V</span>
                         <h2 class="category-title">Premio «{{ item.category.title }}»</h2>
+                        {% if user.is_staff or user.is_superuser %}
+                        <div style="display: flex; gap: 8px; margin-top: 10px;">
+                            <button class="btn-lol-gold-sm edit-category-btn" data-id="{{ item.category.id }}" data-title="{{ item.category.title }}" data-description="{{ item.category.description|default:"" }}" style="padding: 4px 10px; font-size: 0.65rem;">EDITAR</button>
+                            <button class="btn-lol-red-sm delete-category-btn" data-id="{{ item.category.id }}" style="padding: 4px 10px; font-size: 0.65rem;">ELIMINAR</button>
+                        </div>
+                        {% endif %}
                     </div>
                     {% if item.has_voted %}
                         <div class="voted-badge">VOTO REGISTRADO</div>
@@ -163,7 +215,7 @@
                         <div class="nominees-grid">
                             {% for nominee in item.category.nominees.all %}
                             <div class="nominee-card" data-video="{{ nominee.video_url|default:"/static/core/vid/polanco-clip.mp4" }}">
-                                <div class="nominee-poster btn-preview-clip" style="background-image: url('{{ nominee.image_url }}'); background-color: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center;">
+                                <div class="nominee-poster btn-preview-clip" style="background-image: url('{{ nominee.image_url }}'); background-color: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; position: relative;">
                                     {% if not nominee.image_url %}
                                         <span style="font-size: 5rem; color: rgba(200, 155, 60, 0.2); font-family: 'Montserrat', sans-serif; font-weight: 900;">?</span>
                                     {% endif %}
@@ -171,19 +223,43 @@
                                         <div class="play-indicator"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
                                         <h3>{{ nominee.name }}</h3>
                                     </div>
+                                    
+                                    {% if user.is_staff or user.is_superuser %}
+                                    <div class="nominee-admin-badges" style="position: absolute; top: 10px; right: 10px; display: flex; gap: 5px; z-index: 10;">
+                                        <button type="button" class="edit-nominee-btn" data-id="{{ nominee.id }}" data-name="{{ nominee.name }}" data-category-id="{{ item.category.id }}" data-user-id="{{ nominee.user.id|default:"" }}" style="background: rgba(1, 10, 19, 0.9); border: 1px solid #c89b3c; color: #c89b3c; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; cursor: pointer;" title="Editar">✏️</button>
+                                        <button type="button" class="delete-nominee-btn" data-id="{{ nominee.id }}" style="background: rgba(1, 10, 19, 0.9); border: 1px solid #ff4655; color: #ff4655; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; cursor: pointer;" title="Eliminar">🗑️</button>
+                                    </div>
+                                    {% endif %}
                                 </div>
                                 <form action="{% url 'emitir_voto' %}" method="POST" class="vote-form">
                                     {% csrf_token %}
                                     <input type="hidden" name="nominee_id" value="{{ nominee.id }}">
+                                    {% if votaciones_activas %}
                                     <button type="submit" class="vote-btn">VOTAR</button>
+                                    {% else %}
+                                    <button type="button" class="vote-btn" disabled style="opacity: 0.5; cursor: not-allowed; border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3);">CERRADO</button>
+                                    {% endif %}
                                 </form>
                             </div>
                             {% endfor %}
+                            
+                            {% if user.is_staff or user.is_superuser %}
+                            <div class="nominee-card add-nominee-card-btn" data-category-id="{{ item.category.id }}" style="border: 2px dashed #c89b3c; background: rgba(1, 10, 19, 0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; min-height: 250px;">
+                                <div style="font-size: 3rem; color: #c89b3c; font-weight: bold; line-height: 1;">+</div>
+                                <div style="color: #f0e6d2; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: bold; margin-top: 10px; letter-spacing: 1px; text-transform: uppercase;">AÑADIR NOMINADO</div>
+                            </div>
+                            {% endif %}
                         </div>
                     {% endif %}
                 </div>
             </div>
             {% endfor %}
+            {% if user.is_staff or user.is_superuser %}
+            <div class="category-item add-category-item-btn" id="addCategoryBtn" style="border: 2px dashed #c89b3c; border-radius: 15px; overflow: hidden; background: rgba(1, 10, 19, 0.4); cursor: pointer; transition: all 0.3s ease; margin-top: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; gap: 15px;">
+                <div style="width: 60px; height: 60px; border-radius: 50%; border: 2px solid #c89b3c; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: #c89b3c; font-family: 'Montserrat', sans-serif; font-weight: 700; background: rgba(0,0,0,0.2); line-height: 1;">+</div>
+                <span style="font-family: 'Outfit', sans-serif; font-size: 1rem; color: #f0e6d2; font-weight: bold; letter-spacing: 2px; text-transform: uppercase;">AÑADIR CATEGORÍA</span>
+            </div>
+            {% endif %}
         </div>
     </main>
 
@@ -214,9 +290,80 @@
         </div>
     </div>
 
-    <footer class="main-footer">
-        <p>&copy; 2026 RANCHOREWIND V. Todos los derechos reservados.</p>
-    </footer>
+    <!-- Modal para Agregar/Editar Categoría -->
+    {% if user.is_staff or user.is_superuser %}
+    <div class="modal-overlay" id="categoryAdminModal">
+        <div class="modal-content glass-panel" style="max-width: 600px; padding: 40px; border: 1px solid #c89b3c; background: #010a13; position: relative; max-height: 90vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #c89b3c #010a13;">
+            <button class="close-modal" id="closeCategoryModal" style="background: rgba(0,0,0,0.5); border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; color: #fff; border: none; font-size: 1.5rem; cursor: pointer; position: absolute; top: 20px; right: 20px;">&times;</button>
+            
+            <h2 class="lol-section-title" id="categoryModalTitle" style="margin-bottom: 30px; font-size: 1.4rem; text-align: center;">NUEVA CATEGORÍA</h2>
+            
+            <form id="categoryForm" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 20px;">
+                {% csrf_token %}
+                <input type="hidden" id="categoryFormId" name="id">
+                
+                <div class="form-group-lol">
+                    <label for="categoryTitleInput">TÍTULO</label>
+                    <input type="text" id="categoryTitleInput" name="title" required placeholder="Ej: Clip del año">
+                </div>
+                
+                <div class="form-group-lol">
+                    <label for="categoryDescInput">DESCRIPCIÓN</label>
+                    <textarea id="categoryDescInput" name="description" placeholder="Escribe la descripción de la categoría..." style="min-height: 80px; resize: vertical;"></textarea>
+                </div>
+                
+                <div class="form-group-lol">
+                    <label for="categoryBgInput">FONDO DE LA TARJETA <span style="font-size: 0.65rem; color: #a09b8c; text-transform: none; font-weight: normal; letter-spacing: 0;">(Opcional)</span></label>
+                    <input type="file" id="categoryBgInput" name="background_file" accept="image/*">
+                </div>
+                
+                <button type="submit" class="btn-lol-gold" style="width: 100%; margin-top: 10px; padding: 14px; font-size: 0.95rem;">GUARDAR CATEGORÍA</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar/Editar Nominado -->
+    <div class="modal-overlay" id="nomineeAdminModal">
+        <div class="modal-content glass-panel" style="max-width: 600px; padding: 40px; border: 1px solid #c89b3c; background: #010a13; position: relative; max-height: 90vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #c89b3c #010a13;">
+            <button class="close-modal" id="closeNomineeModal" style="background: rgba(0,0,0,0.5); border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; color: #fff; border: none; font-size: 1.5rem; cursor: pointer; position: absolute; top: 20px; right: 20px;">&times;</button>
+            
+            <h2 class="lol-section-title" id="nomineeModalTitle" style="margin-bottom: 30px; font-size: 1.4rem; text-align: center;">NUEVO NOMINADO</h2>
+            
+            <form id="nomineeForm" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 20px;">
+                {% csrf_token %}
+                <input type="hidden" id="nomineeFormId" name="id">
+                <input type="hidden" id="nomineeFormCategoryId" name="category_id">
+                
+                <div class="form-group-lol">
+                    <label for="nomineeNameInput">NOMBRE / OPCIÓN</label>
+                    <input type="text" id="nomineeNameInput" name="name" required placeholder="Ej: Polanco">
+                </div>
+
+                <div class="form-group-lol">
+                    <label for="nomineeUserInput">USUARIO ASOCIADO <span style="font-size: 0.65rem; color: #a09b8c; text-transform: none; font-weight: normal; letter-spacing: 0;">(Opcional)</span></label>
+                    <select id="nomineeUserInput" name="user_id" style="background: rgba(1, 10, 19, 0.8); border: 1px solid #3c3c41; color: #f0e6d2; padding: 12px 16px; font-family: 'Outfit', sans-serif; font-size: 0.95rem; border-radius: 2px; outline: none; width: 100%;">
+                        <option value="">-- Ninguno / Sin usuario --</option>
+                        {% for u in users %}
+                        <option value="{{ u.id }}">{{ u.username }} {% if u.get_full_name %}({{ u.get_full_name }}){% endif %}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group-lol">
+                    <label for="nomineeImageInput">FOTO / PORTADA <span style="font-size: 0.65rem; color: #a09b8c; text-transform: none; font-weight: normal; letter-spacing: 0;">(Opcional - Dejar vacío para no cambiar)</span></label>
+                    <input type="file" id="nomineeImageInput" name="image_file" accept="image/*">
+                </div>
+                
+                <div class="form-group-lol">
+                    <label for="nomineeVideoInput">CLIP DE VIDEO <span style="font-size: 0.65rem; color: #a09b8c; text-transform: none; font-weight: normal; letter-spacing: 0;">(Opcional - Dejar vacío para no cambiar)</span></label>
+                    <input type="file" id="nomineeVideoInput" name="video_file" accept="video/mp4,video/*">
+                </div>
+                
+                <button type="submit" class="btn-lol-gold" style="width: 100%; margin-top: 10px; padding: 14px; font-size: 0.95rem;">GUARDAR NOMINADO</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
 
     <script src="{% static 'core/js/script.js' %}"></script>
     <script src="{% static 'core/js/votaciones.js' %}"></script>

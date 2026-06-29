@@ -23,42 +23,27 @@ def rewind(request):
     users = User.objects.all()
     return render(request, 'core/rewind.html', {'users': users})
 
-from .models import Category, Nominee, Vote
+from .models import Category, Nominee, Vote, SystemSetting, Notification
 from django.db.models import Count
 
 @login_required
 def votaciones(request):
-    # Crear categorías base si no existen
-    categorias_nombres = [
-        "Clip del año", "Funada del año", "Antiplay del año", 
-        "Play del año", "Chacota del año", "Susto del año"
-    ]
-    
-    for nombre in categorias_nombres:
-        cat, created = Category.objects.get_or_create(title=nombre)
-        
-        # Si la categoría no tiene nominados, crear 4 por defecto
-    for nombre in categorias_nombres:
-        cat, created = Category.objects.get_or_create(title=nombre)
-        
-        # Si no hay 4 nominados, crearlos. Si los hay, asegurar el nombre "Clip X"
-        nominees = cat.nominees.all().order_by('id')
-        if nominees.count() < 4:
-            # Si faltan, creamos los que faltan
-            for i in range(nominees.count() + 1, 5):
+    # Crear categorías base solo si la tabla está completamente vacía
+    if not Category.objects.exists():
+        categorias_nombres = [
+            "Clip del año", "Funada del año", "Antiplay del año", 
+            "Play del año", "Chacota del año", "Susto del año"
+        ]
+        for nombre in categorias_nombres:
+            cat = Category.objects.create(title=nombre)
+            # Crear 4 nominados por defecto para cada categoría
+            for i in range(1, 5):
                 Nominee.objects.create(
                     category=cat,
                     name=f"Clip {i}",
                     image_url="",
                     video_url="/static/core/vid/polanco-clip.mp4"
                 )
-            nominees = cat.nominees.all().order_by('id')
-        
-        # Renombrar todos a "Clip X" y borrar imágenes
-        for idx, nom in enumerate(nominees):
-            nom.name = f"Clip {idx + 1}"
-            nom.image_url = "" # Forzar vacio
-            nom.save()
 
     categories = Category.objects.all()
     categories_data = []
@@ -81,10 +66,25 @@ def votaciones(request):
             'has_voted': user_vote is not None
         })
 
-    return render(request, 'core/votaciones.html', {'categories_data': categories_data})
+    # Obtener estado de votaciones (abiertas o cerradas)
+    setting, created = SystemSetting.objects.get_or_create(key='votaciones_activas', defaults={'value': 'true'})
+    votaciones_activas = setting.value == 'true'
+
+    return render(request, 'core/votaciones.html', {
+        'categories_data': categories_data,
+        'votaciones_activas': votaciones_activas,
+        'users': User.objects.all().order_by('username')
+    })
 
 @login_required
 def emitir_voto(request):
+    # Verificar si las votaciones están activas
+    setting, created = SystemSetting.objects.get_or_create(key='votaciones_activas', defaults={'value': 'true'})
+    votaciones_activas = setting.value == 'true'
+    
+    if not votaciones_activas:
+        return redirect('votaciones')
+
     if request.method == 'POST':
         nominee_id = request.POST.get('nominee_id')
         nominee = Nominee.objects.get(id=nominee_id)
@@ -385,3 +385,235 @@ def edit_integrante_api(request):
             return JsonResponse({'error': str(e)}, status=500)
             
     return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+@login_required
+def add_category_api(request):
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({'error': 'No autorizado'}, status=403)
+    if request.method == 'POST':
+        try:
+            title = request.POST.get('title')
+            description = request.POST.get('description', '')
+            if not title:
+                return JsonResponse({'error': 'El título es requerido.'}, status=400)
+            
+            background_url = ""
+            background_file = request.FILES.get('background_file')
+            if background_file:
+                bg_path = default_storage.save(f'votaciones/backgrounds/{background_file.name}', background_file)
+                background_url = f'{settings.MEDIA_URL}{bg_path}'
+                
+            Category.objects.create(
+                title=title,
+                description=description,
+                background_url=background_url
+            )
+            return JsonResponse({'status': 'ok'})
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+    return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+@login_required
+def edit_category_api(request):
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({'error': 'No autorizado'}, status=403)
+    if request.method == 'POST':
+        try:
+            cat_id = request.POST.get('id')
+            category = Category.objects.get(id=cat_id)
+            category.title = request.POST.get('title')
+            category.description = request.POST.get('description', '')
+            
+            background_file = request.FILES.get('background_file')
+            if background_file:
+                bg_path = default_storage.save(f'votaciones/backgrounds/{background_file.name}', background_file)
+                category.background_url = f'{settings.MEDIA_URL}{bg_path}'
+                
+            category.save()
+            return JsonResponse({'status': 'ok'})
+        except Category.DoesNotExist:
+            return JsonResponse({'error': 'Categoría no encontrada.'}, status=404)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+    return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+@login_required
+def delete_category_api(request):
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({'error': 'No autorizado'}, status=403)
+    if request.method == 'POST':
+        try:
+            cat_id = request.POST.get('id')
+            category = Category.objects.get(id=cat_id)
+            category.delete()
+            return JsonResponse({'status': 'ok'})
+        except Category.DoesNotExist:
+            return JsonResponse({'error': 'Categoría no encontrada.'}, status=404)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+    return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+@login_required
+def add_nominee_api(request):
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({'error': 'No autorizado'}, status=403)
+    if request.method == 'POST':
+        try:
+            category_id = request.POST.get('category_id')
+            name = request.POST.get('name')
+            if not category_id or not name:
+                return JsonResponse({'error': 'Categoría y nombre son requeridos.'}, status=400)
+                
+            category = Category.objects.get(id=category_id)
+            
+            image_url = ""
+            image_file = request.FILES.get('image_file')
+            if image_file:
+                img_path = default_storage.save(f'votaciones/nominees/{image_file.name}', image_file)
+                image_url = f'{settings.MEDIA_URL}{img_path}'
+                
+            video_url = "/static/core/vid/polanco-clip.mp4" # default fallback
+            video_file = request.FILES.get('video_file')
+            if video_file:
+                vid_path = default_storage.save(f'votaciones/videos/{video_file.name}', video_file)
+                video_url = f'{settings.MEDIA_URL}{vid_path}'
+                
+            user_id = request.POST.get('user_id')
+            associated_user = None
+            if user_id:
+                associated_user = User.objects.get(id=user_id)
+
+            Nominee.objects.create(
+                category=category,
+                name=name,
+                image_url=image_url,
+                video_url=video_url,
+                user=associated_user
+            )
+            return JsonResponse({'status': 'ok'})
+        except Category.DoesNotExist:
+            return JsonResponse({'error': 'Categoría no encontrada.'}, status=404)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+    return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+@login_required
+def edit_nominee_api(request):
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({'error': 'No autorizado'}, status=403)
+    if request.method == 'POST':
+        try:
+            nom_id = request.POST.get('id')
+            nominee = Nominee.objects.get(id=nom_id)
+            nominee.name = request.POST.get('name')
+            
+            image_file = request.FILES.get('image_file')
+            if image_file:
+                img_path = default_storage.save(f'votaciones/nominees/{image_file.name}', image_file)
+                nominee.image_url = f'{settings.MEDIA_URL}{img_path}'
+                
+            video_file = request.FILES.get('video_file')
+            if video_file:
+                vid_path = default_storage.save(f'votaciones/videos/{video_file.name}', video_file)
+                nominee.video_url = f'{settings.MEDIA_URL}{vid_path}'
+                
+            user_id = request.POST.get('user_id')
+            if user_id:
+                nominee.user = User.objects.get(id=user_id)
+            else:
+                nominee.user = None
+
+            nominee.save()
+            return JsonResponse({'status': 'ok'})
+        except Nominee.DoesNotExist:
+            return JsonResponse({'error': 'Nominado no encontrado.'}, status=404)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+    return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+@login_required
+def delete_nominee_api(request):
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({'error': 'No autorizado'}, status=403)
+    if request.method == 'POST':
+        try:
+            nom_id = request.POST.get('id')
+            nominee = Nominee.objects.get(id=nom_id)
+            nominee.delete()
+            return JsonResponse({'status': 'ok'})
+        except Nominee.DoesNotExist:
+            return JsonResponse({'error': 'Nominado no encontrado.'}, status=404)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+    return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+@login_required
+def toggle_votaciones_api(request):
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({'error': 'No autorizado'}, status=403)
+    if request.method == 'POST':
+        try:
+            setting, created = SystemSetting.objects.get_or_create(key='votaciones_activas', defaults={'value': 'true'})
+            new_value = 'false' if setting.value == 'true' else 'true'
+            setting.value = new_value
+            setting.save()
+
+            if new_value == 'false':
+                # Las votaciones terminaron, calcular ganadores por categoría
+                categories = Category.objects.all()
+                for category in categories:
+                    winner = Nominee.objects.filter(category=category).annotate(
+                        vote_count=Count('vote')
+                    ).order_by('-vote_count').first()
+                    
+                    if winner and winner.user:
+                        Notification.objects.get_or_create(
+                            user=winner.user,
+                            category=category,
+                            nominee=winner,
+                            defaults={'is_read': False}
+                        )
+
+            return JsonResponse({'status': 'ok', 'active': new_value == 'true'})
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+    return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+@login_required
+def verificar_notificaciones(request):
+    notis = Notification.objects.filter(user=request.user).order_by('-created_at')[:10]
+    unread_count = Notification.objects.filter(user=request.user, is_read=False).count()
+    
+    if notis.exists():
+        noti_list = []
+        for n in notis:
+            noti_list.append({
+                'id': n.id,
+                'category': n.category.title,
+                'nominee': n.nominee.name,
+                'is_read': n.is_read
+            })
+        return JsonResponse({
+            'winner': True,
+            'unread_count': unread_count,
+            'notifications': noti_list
+        })
+    else:
+        return JsonResponse({
+            'winner': False,
+            'unread_count': 0,
+            'notifications': []
+        })
+
+@login_required
+def marcar_leida(request):
+    if request.method == 'POST':
+        noti_id = request.POST.get('noti_id')
+        try:
+            noti = Notification.objects.get(id=noti_id, user=request.user)
+            noti.is_read = True
+            noti.save()
+            return JsonResponse({'status': 'success'})
+        except Notification.DoesNotExist:
+            return JsonResponse({'status': 'error', 'message': 'Notificación no encontrada'}, status=404)
+    return JsonResponse({'status': 'error', 'message': 'Método no permitido'}, status=405)
