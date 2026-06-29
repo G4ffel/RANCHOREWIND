@@ -88,6 +88,7 @@ class Integrante(models.Model):
     video = models.CharField(max_length=500, default="https://www.w3schools.com/html/mov_bbb.mp4", verbose_name="Video Destacado (Ruta o URL)")
     background_video = models.CharField(max_length=500, blank=True, null=True, verbose_name="Video de Fondo (Opcional)")
     participations = models.TextField(default="Rancho Rewind I, Rancho Rewind II, Rancho Rewind III, Rancho Rewind IV, Rancho Rewind V", verbose_name="Participaciones (separadas por coma)")
+    is_honorary = models.BooleanField(default=False, verbose_name="¿Mención Honorífica?")
 
     def __str__(self):
         return f"{self.name} ({self.nickname or self.role})"

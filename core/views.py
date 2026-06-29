@@ -256,7 +256,8 @@ def integrantes_list_api(request):
             'desc': person.desc,
             'video': person.video,
             'backgroundVideo': person.background_video,
-            'participations': part_list
+            'participations': part_list,
+            'isHonorary': person.is_honorary
         })
     return JsonResponse(data, safe=False)
 
@@ -277,34 +278,39 @@ def add_integrante_api(request):
             checked_parts = request.POST.getlist('participations')
             participations = ', '.join(checked_parts) if checked_parts else 'Rancho Rewind V'
             
+            # Save Foto Principal (Optional)
             image_file = request.FILES.get('image')
-            background_file = request.FILES.get('background_file')
+            if image_file:
+                image_path = default_storage.save(f'integrantes/{image_file.name}', image_file)
+                image_url = f'{settings.MEDIA_URL}{image_path}'
+            else:
+                image_url = "/static/core/img/logo.png"
+            
+            # Save Highlight Video (Optional)
             video_file = request.FILES.get('video')
+            if video_file:
+                video_path = default_storage.save(f'integrantes/videos/{video_file.name}', video_file)
+                video_url = f'{settings.MEDIA_URL}{video_path}'
+            else:
+                video_url = "https://www.w3schools.com/html/mov_bbb.mp4"
             
-            if not image_file or not background_file or not video_file:
-                return JsonResponse({'error': 'La foto principal, el archivo de fondo y el video destacado son requeridos.'}, status=400)
-            
-            # Save Foto Principal
-            image_path = default_storage.save(f'integrantes/{image_file.name}', image_file)
-            image_url = f'{settings.MEDIA_URL}{image_path}'
-            
-            # Save Highlight Video
-            video_path = default_storage.save(f'integrantes/videos/{video_file.name}', video_file)
-            video_url = f'{settings.MEDIA_URL}{video_path}'
-            
-            # Detect whether background_file is image or video
-            content_type = background_file.content_type or ""
-            is_video = content_type.startswith('video/') or background_file.name.lower().endswith(('.mp4', '.webm', '.ogg', '.mov', '.avi'))
-            
+            # Detect background modal file (Optional)
+            background_file = request.FILES.get('background_file')
             cover_url = ""
             bg_video_url = ""
-            if is_video:
-                bg_video_path = default_storage.save(f'integrantes/videos/{background_file.name}', background_file)
-                bg_video_url = f'{settings.MEDIA_URL}{bg_video_path}'
-            else:
-                cover_path = default_storage.save(f'integrantes/covers/{background_file.name}', background_file)
-                cover_url = f'{settings.MEDIA_URL}{cover_path}'
+            if background_file:
+                content_type = background_file.content_type or ""
+                is_video = content_type.startswith('video/') or background_file.name.lower().endswith(('.mp4', '.webm', '.ogg', '.mov', '.avi'))
+                
+                if is_video:
+                    bg_video_path = default_storage.save(f'integrantes/videos/{background_file.name}', background_file)
+                    bg_video_url = f'{settings.MEDIA_URL}{bg_video_path}'
+                else:
+                    cover_path = default_storage.save(f'integrantes/covers/{background_file.name}', background_file)
+                    cover_url = f'{settings.MEDIA_URL}{cover_path}'
             
+            is_honorary = request.POST.get('is_honorary') == 'true'
+
             Integrante.objects.create(
                 name=name,
                 nickname=nickname,
@@ -315,7 +321,8 @@ def add_integrante_api(request):
                 image=image_url,
                 cover=cover_url,
                 background_video=bg_video_url,
-                participations=participations
+                participations=participations,
+                is_honorary=is_honorary
             )
             return JsonResponse({'status': 'ok'})
         except Exception as e:
@@ -338,6 +345,7 @@ def edit_integrante_api(request):
             integrante.role = request.POST.get('role')
             integrante.integration = request.POST.get('integration')
             integrante.desc = request.POST.get('desc')
+            integrante.is_honorary = request.POST.get('is_honorary') == 'true'
             
             # Read multiple participations checked in the form
             checked_parts = request.POST.getlist('participations')

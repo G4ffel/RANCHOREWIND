@@ -22,7 +22,12 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const renderIntegrantes = (data) => {
-            integrantesGrid.innerHTML = '';
+            const mainGrid = document.getElementById('integrantesGrid');
+            const honoraryGrid = document.getElementById('mencionGrid');
+            
+            if (mainGrid) mainGrid.innerHTML = '';
+            if (honoraryGrid) honoraryGrid.innerHTML = '';
+            
             data.forEach(person => {
                 const card = document.createElement('div');
                 card.className = 'integrante-banner';
@@ -95,7 +100,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (modalContent) modalContent.scrollTop = 0;
                 });
 
-                integrantesGrid.appendChild(card);
+                if (person.isHonorary) {
+                    if (honoraryGrid) honoraryGrid.appendChild(card);
+                } else {
+                    if (mainGrid) mainGrid.appendChild(card);
+                }
             });
         };
 
@@ -163,6 +172,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 addMemberModal.classList.remove('active');
                 document.body.style.overflow = '';
                 if (addMemberForm) addMemberForm.reset();
+                const checkbox = document.getElementById('memberIsHonorary');
+                if (checkbox) checkbox.checked = false;
                 pills.forEach(p => p.classList.add('active'));
                 if (hiddenInput) {
                     hiddenInput.value = "Rancho Rewind I, Rancho Rewind II, Rancho Rewind III, Rancho Rewind IV, Rancho Rewind V";
@@ -182,6 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     e.preventDefault();
                     
                     const formData = new FormData(addMemberForm);
+                    formData.set('is_honorary', document.getElementById('memberIsHonorary').checked);
                     
                     try {
                         const response = await fetch('/integrantes/api/add/', {
@@ -238,6 +250,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('editMemberRole').value = activeMember.role;
                 document.getElementById('editMemberIntegration').value = activeMember.integration;
                 document.getElementById('editMemberDesc').value = activeMember.desc;
+                const honoraryCheckbox = document.getElementById('editMemberIsHonorary');
+                if (honoraryCheckbox) honoraryCheckbox.checked = activeMember.isHonorary || false;
                 
                 editPills.forEach(pill => {
                     const val = pill.getAttribute('data-value');
@@ -277,6 +291,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 editMemberModal.classList.remove('active');
                 document.body.style.overflow = '';
                 if (editMemberForm) editMemberForm.reset();
+                const checkbox = document.getElementById('editMemberIsHonorary');
+                if (checkbox) checkbox.checked = false;
             };
 
             closeEditMemberModalBtn.addEventListener('click', closeEditModal);
@@ -292,6 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     e.preventDefault();
                     
                     const formData = new FormData(editMemberForm);
+                    formData.set('is_honorary', document.getElementById('editMemberIsHonorary').checked);
                     
                     try {
                         const response = await fetch('/integrantes/api/edit/', {

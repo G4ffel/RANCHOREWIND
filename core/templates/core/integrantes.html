@@ -127,6 +127,24 @@
         </div>
     </main>
 
+    <!-- Divisor Decorativo Estilo LoL para Mención Honorífica -->
+    <div class="lol-divider-section" style="margin-top: 80px;">
+        <div class="lol-divider-line"></div>
+        <div class="lol-divider-center">
+            <div class="lol-icon-diamond"></div>
+            <h2 class="lol-section-title">MENCIÓN HONORÍFICA</h2>
+            <div class="lol-icon-diamond"></div>
+        </div>
+        <div class="lol-divider-line"></div>
+    </div>
+
+    <main class="container">
+        <!-- Cuadrícula de Mención Honorífica -->
+        <div class="integrantes-grid" id="mencionGrid">
+            <!-- Las menciones honoríficas se inyectarán vía script.js -->
+        </div>
+    </main>
+
     <!-- Modal de Integrante -->
     <div class="modal-overlay" id="integranteModal">
         <div class="modal-content integrante-modal-content glass-panel">
@@ -216,6 +234,10 @@
                     <label for="memberIntegration">AÑO DE INTEGRACIÓN</label>
                     <input type="text" id="memberIntegration" name="integration" required placeholder="Ej: 2017">
                 </div>
+                <div class="form-group-lol" style="flex-direction: row; align-items: center; gap: 10px; cursor: pointer; user-select: none;">
+                    <input type="checkbox" id="memberIsHonorary" name="is_honorary" style="cursor: pointer; accent-color: #c89b3c; width: 18px; height: 18px;">
+                    <label for="memberIsHonorary" style="margin: 0; cursor: pointer; font-size: 0.8rem; color: #a09b8c; letter-spacing: 1.5px; font-weight: 700; text-transform: uppercase;">¿MENCIÓN HONORÍFICA?</label>
+                </div>
                 <div class="form-group-lol">
                     <label for="memberDesc">DESCRIPCIÓN</label>
                     <textarea id="memberDesc" name="desc" required placeholder="Escribe la descripción del integrante..." style="min-height: 80px; resize: vertical;"></textarea>
@@ -232,16 +254,16 @@
                     <input type="hidden" id="selectedParticipations" name="participations" value="Rancho Rewind I, Rancho Rewind II, Rancho Rewind III, Rancho Rewind IV, Rancho Rewind V">
                 </div>
                 <div class="form-group-lol">
-                    <label for="memberImage">FOTO PRINCIPAL</label>
-                    <input type="file" id="memberImage" name="image" accept="image/*" required>
+                    <label for="memberImage">FOTO PRINCIPAL <span style="font-size: 0.65rem; color: #a09b8c; text-transform: none; font-weight: normal; letter-spacing: 0;">(Opcional)</span></label>
+                    <input type="file" id="memberImage" name="image" accept="image/*">
                 </div>
                 <div class="form-group-lol">
-                    <label for="memberBackgroundFile">FONDO DEL MODAL (IMAGEN O VIDEO)</label>
-                    <input type="file" id="memberBackgroundFile" name="background_file" accept="image/*,video/*" required>
+                    <label for="memberBackgroundFile">FONDO DEL MODAL (IMAGEN O VIDEO) <span style="font-size: 0.65rem; color: #a09b8c; text-transform: none; font-weight: normal; letter-spacing: 0;">(Opcional)</span></label>
+                    <input type="file" id="memberBackgroundFile" name="background_file" accept="image/*,video/*">
                 </div>
                 <div class="form-group-lol">
-                    <label for="memberVideo">CLIP DESTACADO (VIDEO)</label>
-                    <input type="file" id="memberVideo" name="video" accept="video/mp4,video/*" required>
+                    <label for="memberVideo">CLIP DESTACADO (VIDEO) <span style="font-size: 0.65rem; color: #a09b8c; text-transform: none; font-weight: normal; letter-spacing: 0;">(Opcional)</span></label>
+                    <input type="file" id="memberVideo" name="video" accept="video/mp4,video/*">
                 </div>
                 
                 <button type="submit" class="btn-lol-gold" style="width: 100%; margin-top: 10px; padding: 14px; font-size: 0.95rem;">CREAR INTEGRANTE</button>
@@ -276,6 +298,10 @@
                 <div class="form-group-lol">
                     <label for="editMemberIntegration">AÑO DE INTEGRACIÓN</label>
                     <input type="text" id="editMemberIntegration" name="integration" required placeholder="Ej: 2017">
+                </div>
+                <div class="form-group-lol" style="flex-direction: row; align-items: center; gap: 10px; cursor: pointer; user-select: none;">
+                    <input type="checkbox" id="editMemberIsHonorary" name="is_honorary" style="cursor: pointer; accent-color: #c89b3c; width: 18px; height: 18px;">
+                    <label for="editMemberIsHonorary" style="margin: 0; cursor: pointer; font-size: 0.8rem; color: #a09b8c; letter-spacing: 1.5px; font-weight: 700; text-transform: uppercase;">¿MENCIÓN HONORÍFICA?</label>
                 </div>
                 <div class="form-group-lol">
                     <label for="editMemberDesc">DESCRIPCIÓN</label>
