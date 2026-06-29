@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Attendee, Category, Nominee, Vote
+from .models import Attendee, Category, Nominee, Vote, Integrante
 
 @admin.register(Attendee)
 class AttendeeAdmin(admin.ModelAdmin):
@@ -21,3 +21,8 @@ class NomineeAdmin(admin.ModelAdmin):
 class VoteAdmin(admin.ModelAdmin):
     list_display = ('user', 'category', 'nominee', 'created_at')
     list_filter = ('category', 'created_at')
+
+@admin.register(Integrante)
+class IntegranteAdmin(admin.ModelAdmin):
+    list_display = ('name', 'nickname', 'role', 'integration')
+    search_fields = ('name', 'nickname', 'role')

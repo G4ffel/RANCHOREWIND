@@ -148,3 +148,232 @@ def register_view(request):
 def logout_view(request):
     logout(request)
     return redirect('home')
+
+from django.http import JsonResponse
+from django.conf import settings
+from django.core.files.storage import default_storage
+from .models import Integrante
+
+DEFAULT_INTEGRANTES = [
+    {
+        "name": "Matias",
+        "nickname": "Gaffel",
+        "role": "EDITOR",
+        "integration": "2017",
+        "image": "/static/core/img/polanco-img.png",
+        "cover": "/static/core/img/polanco-cover.png",
+        "desc": "aweoneitor",
+        "video": "/static/core/vid/polanco-clip.mp4",
+        "background_video": "",
+    },
+    {
+        "name": "MIGUEL",
+        "nickname": "MickeyTurbinas",
+        "role": "MIGUEL",
+        "integration": "2015",
+        "image": "/static/core/img/miguel-img.png",
+        "cover": "/static/core/img/miguel-cover.png",
+        "desc": "SOY EL MIGUEL",
+        "video": "https://www.w3schools.com/html/mov_bbb.mp4",
+        "background_video": "/static/core/vid/miguel-bg.mp4",
+    },
+    {
+        "name": "Camilo",
+        "nickname": "JoePino",
+        "role": "Rage baiter",
+        "integration": "2015",
+        "image": "/static/core/img/joepino-img.png",
+        "cover": "/static/core/img/joepino-cover.png",
+        "desc": "ULTRA GAY",
+        "video": "https://www.w3schools.com/html/mov_bbb.mp4",
+        "background_video": "",
+    },
+    {
+        "name": "Moreno",
+        "nickname": "Hiroi",
+        "role": "OTAKU SUPREMO",
+        "integration": "2017",
+        "image": "/static/core/img/moreno-img.png",
+        "cover": "/static/core/img/moreno-cover.png",
+        "desc": "NEGRO OTAKU Y VIRGEN",
+        "video": "https://www.w3schools.com/html/mov_bbb.mp4",
+        "background_video": "",
+    },
+    {
+        "name": "Juan Pablo",
+        "nickname": "Waripo",
+        "role": "Juan",
+        "integration": "2015",
+        "image": "/static/core/img/juan-img.png",
+        "cover": "/static/core/img/juan-cover.png",
+        "desc": "EL JUAN",
+        "video": "https://www.w3schools.com/html/mov_bbb.mp4",
+        "background_video": "",
+    },
+    {
+        "name": "Italo",
+        "nickname": "TORINO90Z",
+        "role": "BOT",
+        "integration": "2017",
+        "image": "/static/core/img/italo-img.png",
+        "cover": "/static/core/img/italo-cover.png",
+        "desc": "THE BOT MAN / IRON MAN/ CIBORG",
+        "video": "https://www.w3schools.com/html/mov_bbb.mp4",
+        "background_video": "",
+    }
+]
+
+def seed_integrantes_if_empty():
+    if Integrante.objects.count() == 0:
+        for data in DEFAULT_INTEGRANTES:
+            Integrante.objects.create(
+                name=data["name"],
+                nickname=data["nickname"],
+                role=data["role"],
+                integration=data["integration"],
+                image=data["image"],
+                cover=data["cover"],
+                desc=data["desc"],
+                video=data["video"],
+                background_video=data["background_video"]
+            )
+
+@login_required
+def integrantes_list_api(request):
+    seed_integrantes_if_empty()
+    integrantes = Integrante.objects.all().order_by('id')
+    data = []
+    for person in integrantes:
+        part_list = [p.strip() for p in person.participations.split(',') if p.strip()]
+        data.append({
+            'id': person.id,
+            'name': person.name,
+            'nickname': person.nickname,
+            'role': person.role,
+            'integration': person.integration,
+            'image': person.image,
+            'cover': person.cover,
+            'desc': person.desc,
+            'video': person.video,
+            'backgroundVideo': person.background_video,
+            'participations': part_list
+        })
+    return JsonResponse(data, safe=False)
+
+@login_required
+def add_integrante_api(request):
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({'error': 'No autorizado'}, status=403)
+    
+    if request.method == 'POST':
+        try:
+            name = request.POST.get('name')
+            nickname = request.POST.get('nickname', '')
+            role = request.POST.get('role')
+            integration = request.POST.get('integration')
+            desc = request.POST.get('desc')
+            
+            # Read multiple participations checked in the form
+            checked_parts = request.POST.getlist('participations')
+            participations = ', '.join(checked_parts) if checked_parts else 'Rancho Rewind V'
+            
+            image_file = request.FILES.get('image')
+            background_file = request.FILES.get('background_file')
+            video_file = request.FILES.get('video')
+            
+            if not image_file or not background_file or not video_file:
+                return JsonResponse({'error': 'La foto principal, el archivo de fondo y el video destacado son requeridos.'}, status=400)
+            
+            # Save Foto Principal
+            image_path = default_storage.save(f'integrantes/{image_file.name}', image_file)
+            image_url = f'{settings.MEDIA_URL}{image_path}'
+            
+            # Save Highlight Video
+            video_path = default_storage.save(f'integrantes/videos/{video_file.name}', video_file)
+            video_url = f'{settings.MEDIA_URL}{video_path}'
+            
+            # Detect whether background_file is image or video
+            content_type = background_file.content_type or ""
+            is_video = content_type.startswith('video/') or background_file.name.lower().endswith(('.mp4', '.webm', '.ogg', '.mov', '.avi'))
+            
+            cover_url = ""
+            bg_video_url = ""
+            if is_video:
+                bg_video_path = default_storage.save(f'integrantes/videos/{background_file.name}', background_file)
+                bg_video_url = f'{settings.MEDIA_URL}{bg_video_path}'
+            else:
+                cover_path = default_storage.save(f'integrantes/covers/{background_file.name}', background_file)
+                cover_url = f'{settings.MEDIA_URL}{cover_path}'
+            
+            Integrante.objects.create(
+                name=name,
+                nickname=nickname,
+                role=role,
+                integration=integration,
+                desc=desc,
+                video=video_url,
+                image=image_url,
+                cover=cover_url,
+                background_video=bg_video_url,
+                participations=participations
+            )
+            return JsonResponse({'status': 'ok'})
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+            
+    return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+@login_required
+def edit_integrante_api(request):
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({'error': 'No autorizado'}, status=403)
+    
+    if request.method == 'POST':
+        try:
+            member_id = request.POST.get('id')
+            integrante = Integrante.objects.get(id=member_id)
+            
+            integrante.name = request.POST.get('name')
+            integrante.nickname = request.POST.get('nickname', '')
+            integrante.role = request.POST.get('role')
+            integrante.integration = request.POST.get('integration')
+            integrante.desc = request.POST.get('desc')
+            
+            # Read multiple participations checked in the form
+            checked_parts = request.POST.getlist('participations')
+            integrante.participations = ', '.join(checked_parts) if checked_parts else 'Rancho Rewind V'
+            
+            # Optional file uploads
+            image_file = request.FILES.get('image')
+            if image_file:
+                image_path = default_storage.save(f'integrantes/{image_file.name}', image_file)
+                integrante.image = f'{settings.MEDIA_URL}{image_path}'
+                
+            video_file = request.FILES.get('video')
+            if video_file:
+                video_path = default_storage.save(f'integrantes/videos/{video_file.name}', video_file)
+                integrante.video = f'{settings.MEDIA_URL}{video_path}'
+                
+            background_file = request.FILES.get('background_file')
+            if background_file:
+                # Detect whether background_file is image or video
+                content_type = background_file.content_type or ""
+                is_video = content_type.startswith('video/') or background_file.name.lower().endswith(('.mp4', '.webm', '.ogg', '.mov', '.avi'))
+                
+                if is_video:
+                    bg_video_path = default_storage.save(f'integrantes/videos/{background_file.name}', background_file)
+                    integrante.background_video = f'{settings.MEDIA_URL}{bg_video_path}'
+                    integrante.cover = "" # Clear cover image if background is video
+                else:
+                    cover_path = default_storage.save(f'integrantes/covers/{background_file.name}', background_file)
+                    integrante.cover = f'{settings.MEDIA_URL}{cover_path}'
+                    integrante.background_video = "" # Clear background video if background is image
+            
+            integrante.save()
+            return JsonResponse({'status': 'ok'})
+        except Integrante.DoesNotExist:
+            return JsonResponse({'error': 'Integrante no encontrado.'}, status=404)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+            
+    return JsonResponse({'error': 'Método no permitido'}, status=405)

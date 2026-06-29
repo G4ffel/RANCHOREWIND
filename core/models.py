@@ -76,3 +76,22 @@ class Vote(models.Model):
 
     def __str__(self):
         return f"{self.user.username} votó por {self.nominee.name}"
+
+class Integrante(models.Model):
+    name = models.CharField(max_length=100, verbose_name="Nombre")
+    nickname = models.CharField(max_length=100, blank=True, null=True, verbose_name="Apodo")
+    role = models.CharField(max_length=100, verbose_name="Rol")
+    integration = models.CharField(max_length=4, verbose_name="Año de Integración")
+    image = models.CharField(max_length=500, verbose_name="Imagen Principal (Ruta o URL)")
+    cover = models.CharField(max_length=500, blank=True, null=True, verbose_name="Imagen Cover (Ruta o URL)")
+    desc = models.TextField(verbose_name="Descripción")
+    video = models.CharField(max_length=500, default="https://www.w3schools.com/html/mov_bbb.mp4", verbose_name="Video Destacado (Ruta o URL)")
+    background_video = models.CharField(max_length=500, blank=True, null=True, verbose_name="Video de Fondo (Opcional)")
+    participations = models.TextField(default="Rancho Rewind I, Rancho Rewind II, Rancho Rewind III, Rancho Rewind IV, Rancho Rewind V", verbose_name="Participaciones (separadas por coma)")
+
+    def __str__(self):
+        return f"{self.name} ({self.nickname or self.role})"
+
+    class Meta:
+        verbose_name = "Integrante"
+        verbose_name_plural = "Integrantes"

@@ -103,6 +103,9 @@
                 <option value="name">A-Z</option>
                 <option value="role">ROL</option>
             </select>
+            {% if user.is_staff or user.is_superuser %}
+            <button class="btn-lol-gold" id="addMemberBtn" style="margin-left: 20px;">AÑADIR INTEGRANTE</button>
+            {% endif %}
         </div>
     </div>
 
@@ -153,6 +156,9 @@
                                 <span class="info-box-value" id="modalInfoIntegration">Leyenda</span>
                             </div>
                         </div>
+                        {% if user.is_staff or user.is_superuser %}
+                        <button class="btn-lol-gold" id="editMemberBtnFromModal" style="margin-top: 30px; max-width: 250px;">EDITAR INTEGRANTE</button>
+                        {% endif %}
                     </div>
                 </div>
             </div>
@@ -183,6 +189,128 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal para Añadir Integrante -->
+    {% if user.is_staff or user.is_superuser %}
+    <div class="modal-overlay" id="addMemberModal">
+        <div class="modal-content glass-panel" style="max-width: 600px; padding: 40px; border: 1px solid #c89b3c; background: #010a13; position: relative; max-height: 90vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #c89b3c #010a13;">
+            <button class="close-modal" id="closeAddMemberModal" style="background: rgba(0,0,0,0.5); border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; color: #fff; border: none; font-size: 1.5rem; cursor: pointer; position: absolute; top: 20px; right: 20px;">&times;</button>
+            
+            <h2 class="lol-section-title" style="margin-bottom: 30px; font-size: 1.4rem; text-align: center;">NUEVO INTEGRANTE</h2>
+            
+            <form id="addMemberForm" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 20px;">
+                {% csrf_token %}
+                <div class="form-group-lol">
+                    <label for="memberName">NOMBRE</label>
+                    <input type="text" id="memberName" name="name" required placeholder="Ej: Matías">
+                </div>
+                <div class="form-group-lol">
+                    <label for="memberNickname">APODO / NICKNAME</label>
+                    <input type="text" id="memberNickname" name="nickname" placeholder="Ej: Gaffel">
+                </div>
+                <div class="form-group-lol">
+                    <label for="memberRole">ROL</label>
+                    <input type="text" id="memberRole" name="role" required placeholder="Ej: EDITOR">
+                </div>
+                <div class="form-group-lol">
+                    <label for="memberIntegration">AÑO DE INTEGRACIÓN</label>
+                    <input type="text" id="memberIntegration" name="integration" required placeholder="Ej: 2017">
+                </div>
+                <div class="form-group-lol">
+                    <label for="memberDesc">DESCRIPCIÓN</label>
+                    <textarea id="memberDesc" name="desc" required placeholder="Escribe la descripción del integrante..." style="min-height: 80px; resize: vertical;"></textarea>
+                </div>
+                <div class="form-group-lol">
+                    <label>PARTICIPACIONES EN REWIND</label>
+                    <div class="rewind-tags-selector">
+                        <span class="rewind-tag-pill active" data-value="Rancho Rewind I">Rancho Rewind I</span>
+                        <span class="rewind-tag-pill active" data-value="Rancho Rewind II">Rancho Rewind II</span>
+                        <span class="rewind-tag-pill active" data-value="Rancho Rewind III">Rancho Rewind III</span>
+                        <span class="rewind-tag-pill active" data-value="Rancho Rewind IV">Rancho Rewind IV</span>
+                        <span class="rewind-tag-pill active" data-value="Rancho Rewind V">Rancho Rewind V</span>
+                    </div>
+                    <input type="hidden" id="selectedParticipations" name="participations" value="Rancho Rewind I, Rancho Rewind II, Rancho Rewind III, Rancho Rewind IV, Rancho Rewind V">
+                </div>
+                <div class="form-group-lol">
+                    <label for="memberImage">FOTO PRINCIPAL</label>
+                    <input type="file" id="memberImage" name="image" accept="image/*" required>
+                </div>
+                <div class="form-group-lol">
+                    <label for="memberBackgroundFile">FONDO DEL MODAL (IMAGEN O VIDEO)</label>
+                    <input type="file" id="memberBackgroundFile" name="background_file" accept="image/*,video/*" required>
+                </div>
+                <div class="form-group-lol">
+                    <label for="memberVideo">CLIP DESTACADO (VIDEO)</label>
+                    <input type="file" id="memberVideo" name="video" accept="video/mp4,video/*" required>
+                </div>
+                
+                <button type="submit" class="btn-lol-gold" style="width: 100%; margin-top: 10px; padding: 14px; font-size: 0.95rem;">CREAR INTEGRANTE</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Modal para Editar Integrante -->
+    {% if user.is_staff or user.is_superuser %}
+    <div class="modal-overlay" id="editMemberModal">
+        <div class="modal-content glass-panel" style="max-width: 600px; padding: 40px; border: 1px solid #c89b3c; background: #010a13; position: relative; max-height: 90vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #c89b3c #010a13;">
+            <button class="close-modal" id="closeEditMemberModal" style="background: rgba(0,0,0,0.5); border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; color: #fff; border: none; font-size: 1.5rem; cursor: pointer; position: absolute; top: 20px; right: 20px;">&times;</button>
+            
+            <h2 class="lol-section-title" style="margin-bottom: 30px; font-size: 1.4rem; text-align: center;">EDITAR INTEGRANTE</h2>
+            
+            <form id="editMemberForm" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 20px;">
+                {% csrf_token %}
+                <input type="hidden" id="editMemberId" name="id">
+                <div class="form-group-lol">
+                    <label for="editMemberName">NOMBRE</label>
+                    <input type="text" id="editMemberName" name="name" required placeholder="Ej: Matías">
+                </div>
+                <div class="form-group-lol">
+                    <label for="editMemberNickname">APODO / NICKNAME</label>
+                    <input type="text" id="editMemberNickname" name="nickname" placeholder="Ej: Gaffel">
+                </div>
+                <div class="form-group-lol">
+                    <label for="editMemberRole">ROL</label>
+                    <input type="text" id="editMemberRole" name="role" required placeholder="Ej: EDITOR">
+                </div>
+                <div class="form-group-lol">
+                    <label for="editMemberIntegration">AÑO DE INTEGRACIÓN</label>
+                    <input type="text" id="editMemberIntegration" name="integration" required placeholder="Ej: 2017">
+                </div>
+                <div class="form-group-lol">
+                    <label for="editMemberDesc">DESCRIPCIÓN</label>
+                    <textarea id="editMemberDesc" name="desc" required placeholder="Escribe la descripción del integrante..." style="min-height: 80px; resize: vertical;"></textarea>
+                </div>
+                <div class="form-group-lol">
+                    <label>PARTICIPACIONES EN REWIND</label>
+                    <div class="rewind-tags-selector">
+                        <span class="rewind-tag-pill edit-rewind-tag-pill active" data-value="Rancho Rewind I">Rancho Rewind I</span>
+                        <span class="rewind-tag-pill edit-rewind-tag-pill active" data-value="Rancho Rewind II">Rancho Rewind II</span>
+                        <span class="rewind-tag-pill edit-rewind-tag-pill active" data-value="Rancho Rewind III">Rancho Rewind III</span>
+                        <span class="rewind-tag-pill edit-rewind-tag-pill active" data-value="Rancho Rewind IV">Rancho Rewind IV</span>
+                        <span class="rewind-tag-pill edit-rewind-tag-pill active" data-value="Rancho Rewind V">Rancho Rewind V</span>
+                    </div>
+                    <input type="hidden" id="editSelectedParticipations" name="participations" value="Rancho Rewind I, Rancho Rewind II, Rancho Rewind III, Rancho Rewind IV, Rancho Rewind V">
+                </div>
+                <div class="form-group-lol">
+                    <label for="editMemberImage">FOTO PRINCIPAL <span style="font-size: 0.65rem; color: #a09b8c; text-transform: none; font-weight: normal; letter-spacing: 0;">(Opcional - Dejar vacío para no cambiar)</span></label>
+                    <input type="file" id="editMemberImage" name="image" accept="image/*">
+                </div>
+                <div class="form-group-lol">
+                    <label for="editMemberBackgroundFile">FONDO DEL MODAL (IMAGEN O VIDEO) <span style="font-size: 0.65rem; color: #a09b8c; text-transform: none; font-weight: normal; letter-spacing: 0;">(Opcional - Dejar vacío para no cambiar)</span></label>
+                    <input type="file" id="editMemberBackgroundFile" name="background_file" accept="image/*,video/*">
+                </div>
+                <div class="form-group-lol">
+                    <label for="editMemberVideo">CLIP DESTACADO (VIDEO) <span style="font-size: 0.65rem; color: #a09b8c; text-transform: none; font-weight: normal; letter-spacing: 0;">(Opcional - Dejar vacío para no cambiar)</span></label>
+                    <input type="file" id="editMemberVideo" name="video" accept="video/mp4,video/*">
+                </div>
+                
+                <button type="submit" class="btn-lol-gold" style="width: 100%; margin-top: 10px; padding: 14px; font-size: 0.95rem;">GUARDAR CAMBIOS</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
     <!-- Modal de Perfil de Usuario -->
     <div class="modal-overlay" id="userProfileModal">
         <div class="modal-content glass-panel" style="max-width: 400px; text-align: center;">
